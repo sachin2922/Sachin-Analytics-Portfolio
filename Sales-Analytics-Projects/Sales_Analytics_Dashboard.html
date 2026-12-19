@@ -1,0 +1,2825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Analytics Dashboard — Salesforce CRM Command Suite</title>
+
+  <!-- Chart.js 4.4 & DataLabels Plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome 6.5 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      /* Fresh Light Editorial Palette — Deep Executive Teal & Royal Indigo */
+      --bg-body: #F3F6F9;
+      --bg-sidebar: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-tint: #EFF6F5;
+      --text-main: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --teal: #0F766E;
+      --teal-dark: #115E59;
+      --teal-light: #14B8A6;
+      --teal-soft: rgba(15, 118, 110, 0.10);
+
+      --indigo: #4338CA;
+      --indigo-soft: rgba(67, 56, 202, 0.10);
+
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.13);
+      --rose: #E11D48;
+      --rose-soft: rgba(225, 29, 72, 0.11);
+      --sky: #0284C7;
+      --sky-soft: rgba(2, 132, 199, 0.11);
+
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --sidebar-w: 266px;
+      --sidebar-collapsed-w: 68px;
+      --radius: 10px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+      font-size: 13px;
+      line-height: 1.45;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: width 0.22s ease, transform 0.22s ease;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed { width: var(--sidebar-collapsed-w); }
+
+    .sb-head {
+      min-height: 64px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0F766E, #4338CA);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.28);
+    }
+
+    .brand-text { overflow: hidden; white-space: nowrap; }
+    .brand-title { font-size: 14px; font-weight: 800; color: var(--text-main); letter-spacing: -0.25px; line-height: 1.2; }
+    .brand-sub { font-size: 10.8px; font-weight: 500; color: var(--text-muted); margin-top: 2px; }
+
+    .sb-section {
+      padding: 13px 18px 5px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 4px 10px 10px;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      margin-bottom: 2px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12.6px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-left: 3px solid transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: all 0.15s ease;
+    }
+
+    .nav-item i {
+      width: 17px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .nav-label { overflow: hidden; text-overflow: ellipsis; }
+
+    .nav-item:hover { background: var(--bg-subtle); color: var(--text-main); }
+    .nav-item:hover i { color: var(--teal); }
+    .nav-item.active {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border-left-color: var(--teal);
+      font-weight: 600;
+    }
+    .nav-item.active i { color: var(--teal); }
+
+    .sidebar.collapsed .brand-text,
+    .sidebar.collapsed .sb-section,
+    .sidebar.collapsed .nav-label,
+    .sidebar.collapsed .sb-footer-text { display: none; }
+    .sidebar.collapsed .nav-item { justify-content: center; padding: 10px 0; border-left-width: 0; }
+    .sidebar.collapsed .nav-item.active { box-shadow: inset 3px 0 0 var(--teal); }
+
+    .sb-footer {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .portfolio-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 11.8px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: all 0.15s ease;
+    }
+
+    .portfolio-link:hover {
+      color: var(--teal-dark);
+      border-color: rgba(15, 118, 110, 0.35);
+      background: var(--teal-soft);
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.4);
+      z-index: 35;
+    }
+
+    /* Main Column */
+    .main-wrap {
+      flex: 1;
+      min-width: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Single-Row Executive Topbar */
+    .topbar {
+      min-height: 64px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 0 1 auto; }
+
+    .toggle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .toggle-btn:hover { background: var(--bg-subtle); color: var(--text-main); border-color: var(--border-strong); }
+
+    .page-heading { min-width: 0; max-width: 240px; }
+    .page-title { font-size: 14.8px; font-weight: 700; color: var(--text-main); letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .page-sub { font-size: 10.8px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .topbar-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; flex-shrink: 0; }
+
+    .slicer-group { display: flex; align-items: center; gap: 4px; }
+    .slicer-label { font-size: 9.2px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.45px; }
+
+    .slicer-select {
+      padding: 5px 7px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 11.6px;
+      font-weight: 500;
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      outline: none;
+      max-width: 128px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .slicer-select:hover, .slicer-select:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.11);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 11.8px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--bg-subtle); color: var(--text-main); border-color: var(--text-muted); }
+    .btn-teal { background: var(--teal); color: #FFFFFF; border-color: var(--teal); }
+    .btn-teal:hover { background: var(--teal-dark); color: #FFFFFF; border-color: var(--teal-dark); }
+    .btn-indigo { background: var(--indigo); color: #FFFFFF; border-color: var(--indigo); }
+    .btn-indigo:hover { background: #3730A3; color: #FFFFFF; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-light); }
+
+    /* Single Full-Height Scroll Container */
+    .content-area {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 16px 20px 0;
+      background: var(--bg-body);
+    }
+
+    .content-inner {
+      max-width: 1860px;
+      width: 100%;
+      margin: 0 auto;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      flex: 1 0 auto;
+      padding-bottom: 18px;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active {
+      display: flex;
+      flex-direction: column;
+      flex: 1 0 auto;
+      min-height: 0;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Active Scope Bar */
+    .context-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-bottom: 12px;
+      padding: 7px 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 11.8px;
+      color: var(--text-secondary);
+      flex: 0 0 auto;
+    }
+    .context-bar strong { color: var(--text-main); }
+    .ctx-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+    .ctx-chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 10.6px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Grids */
+    .kpi-grid { display: grid; gap: 12px; margin-bottom: 12px; flex: 0 0 auto; }
+    .kpi-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .kpi-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .kpi-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+    .charts-grid { display: grid; gap: 12px; margin-bottom: 12px; flex: 1 0 auto; }
+    .cg-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cg-split { grid-template-columns: 1.35fr 1fr; }
+    .cg-split-r { grid-template-columns: 1fr 1.35fr; }
+    .cg-full { grid-template-columns: minmax(0, 1fr); }
+    .last-row { margin-bottom: 0; }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 0 0 auto;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .charts-grid > .card { height: 100%; }
+    .card.grow { flex: 1 0 auto; }
+    .card:hover { border-color: rgba(15, 118, 110, 0.30); box-shadow: var(--shadow-md); }
+
+    /* KPI Cards with Crisp Sparkline Accent */
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+      padding: 13px 15px;
+      justify-content: space-between;
+      min-height: 106px;
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--card-accent, var(--teal));
+    }
+
+    .kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .kpi-title {
+      font-size: 10.2px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.55px;
+      line-height: 1.28;
+      min-height: 27px;
+      display: flex;
+      align-items: flex-start;
+    }
+    .kpi-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--icon-bg, var(--teal-soft));
+      color: var(--card-accent, var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+    .kpi-value-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+    .kpi-value { font-size: 24px; font-weight: 800; color: var(--text-main); letter-spacing: -0.55px; line-height: 1.1; }
+    .kpi-grid-6 .kpi-value { font-size: 20px; }
+    .kpi-spark { width: 58px; height: 22px; flex-shrink: 0; }
+    .kpi-foot { margin-top: 6px; font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-foot .pos { color: var(--emerald); font-weight: 600; }
+    .kpi-foot .neg { color: var(--rose); font-weight: 600; }
+    .kpi-foot .warn { color: var(--amber); font-weight: 600; }
+
+    /* Card Headers */
+    .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .card-title { font-size: 13.8px; font-weight: 700; color: var(--text-main); letter-spacing: -0.15px; }
+    .card-sub { font-size: 11.4px; color: var(--text-muted); margin-top: 2px; }
+    .card-pill {
+      font-size: 10.2px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: var(--bg-tint);
+      border: 1px solid rgba(15, 118, 110, 0.18);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Bulletproof Flex Chart Wrappers */
+    .chart-box { position: relative; flex: 1 1 auto; min-height: 255px; width: 100%; }
+    .chart-box.sm { min-height: 230px; }
+    .chart-box.md { min-height: 280px; }
+    .chart-box.lg { min-height: 320px; }
+    .chart-box canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+
+    /* Insight Callout */
+    .insight-callout {
+      margin-top: auto;
+      padding: 10px 13px;
+      background: linear-gradient(135deg, #EFF6F5, #F8FAFC);
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      border-left: 3px solid var(--teal);
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 11.8px;
+      color: var(--text-secondary);
+      line-height: 1.42;
+    }
+    .insight-callout i { color: var(--teal); margin-top: 2px; flex-shrink: 0; }
+    .insight-callout strong { color: var(--text-main); }
+
+    /* Executive Hero on Tab 1 */
+    .exec-hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #EFF6F5 55%, #EEF2FF 100%);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      flex: 0 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.2px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+      background: rgba(15, 118, 110, 0.1);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .exec-hero h1 { font-size: 22px; font-weight: 800; color: var(--text-main); letter-spacing: -0.45px; }
+    .exec-hero p { font-size: 12.6px; color: var(--text-secondary); margin-top: 3px; max-width: 720px; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Home Quick-Jump Module Grid (3x3 = 9 analytical modules -> symmetric!) */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      flex: 1 0 auto;
+    }
+    .module-tile {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 15px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+    .module-tile:hover {
+      background: #FFFFFF;
+      border-color: var(--teal);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+    .mt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mt-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13.5px; flex-shrink: 0;
+    }
+    .mt-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .mt-title { font-size: 13px; font-weight: 700; color: var(--text-main); line-height: 1.25; }
+    .mt-desc { font-size: 11.2px; color: var(--text-muted); margin-top: 3px; line-height: 1.38; }
+    .mt-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.8px;
+      font-weight: 600;
+      color: var(--teal-dark);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Tables */
+    .table-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-bottom: 10px;
+    }
+    .toolbar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+    .search-input {
+      padding: 5px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--text-main);
+      background: #FFFFFF;
+      min-width: 195px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.11); }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .filter-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.4px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .filter-pill:hover { color: var(--text-main); }
+    .filter-pill.active { background: #FFFFFF; color: var(--teal-dark); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th {
+      background: var(--bg-subtle);
+      padding: 8px 9px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    td { padding: 8px 9px; font-size: 12px; color: var(--text-main); border-bottom: 1px solid #F1F5F9; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(15, 118, 110, 0.03); }
+    .wrap-table td, .wrap-table th { white-space: normal; line-height: 1.38; }
+    .td-num { font-variant-numeric: tabular-nums; font-weight: 600; }
+    .td-muted { color: var(--text-secondary); }
+
+    /* Inline Meter Bar */
+    .meter { display: flex; align-items: center; gap: 7px; min-width: 82px; }
+    .meter-track { flex: 1; height: 6px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 999px; }
+
+    /* Badges */
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 10.8px; font-weight: 700; white-space: nowrap; }
+    .b-good   { background: var(--emerald-soft); color: var(--emerald); }
+    .b-teal   { background: var(--teal-soft); color: var(--teal-dark); }
+    .b-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .b-warn   { background: var(--amber-soft); color: #B45309; }
+    .b-bad    { background: var(--rose-soft); color: var(--rose); }
+    .b-sky    { background: var(--sky-soft); color: var(--sky); }
+
+    /* Heatmaps */
+    .heatmap-table { width: 100%; border-collapse: separate; border-spacing: 3px; }
+    .heatmap-table th {
+      background: transparent;
+      border: none;
+      text-align: center;
+      font-size: 9.8px;
+      padding: 4px 5px;
+      position: static;
+    }
+    .heatmap-table th:first-child { text-align: left; }
+    .hm-row-label { font-size: 11.4px; font-weight: 600; color: var(--text-main); padding: 4px 6px; white-space: nowrap; background: transparent !important; }
+    .hm-cell {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 8px 5px;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.12s ease;
+    }
+    .hm-cell:hover { transform: scale(1.04); outline: 2px solid var(--text-main); }
+
+    /* Regression Stats Banner */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+      flex: 0 0 auto;
+    }
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    .stat-label { font-size: 9.6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+    .stat-val { font-size: 17px; font-weight: 800; color: var(--text-main); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .stat-sub { font-size: 10.5px; color: var(--text-secondary); margin-top: 1px; }
+
+    .eq-banner {
+      background: linear-gradient(135deg, #0F766E, #4338CA);
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* Ticket Runway Gauge Card Row */
+    .runway-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .runway-tile {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .rw-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .rw-bar { height: 8px; border-radius: 999px; background: #E2E8F0; overflow: hidden; margin-bottom: 5px; }
+    .rw-fill { height: 100%; border-radius: 999px; }
+    .rw-meta { font-size: 10.8px; color: var(--text-muted); display: flex; justify-content: space-between; }
+
+    /* Glossary 3-col Grid */
+    .glossary-hero {
+      background: linear-gradient(135deg, #FFFFFF, #EFF6F5 60%, #EEF2FF);
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+    .glossary-hero h2 { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+    .glossary-hero p { font-size: 12.2px; color: var(--text-secondary); margin-top: 2px; }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .glossary-card { padding: 14px 16px; gap: 6px; }
+    .glossary-tag {
+      align-self: flex-start;
+      font-size: 9.6px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .glossary-tag.indigo { color: var(--indigo); background: var(--indigo-soft); }
+    .glossary-card h3 { font-size: 13.5px; font-weight: 700; color: var(--text-main); }
+    .glossary-card p { font-size: 11.8px; color: var(--text-secondary); line-height: 1.45; flex: 1; }
+    .glossary-formula {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.4px;
+      color: var(--text-main);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 7px;
+      line-height: 1.38;
+    }
+
+    .table-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .empty-state { text-align: center; padding: 24px 16px; color: var(--text-muted); font-size: 12.5px; }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    * { scrollbar-width: thin; scrollbar-color: #CBD5E1 transparent; }
+
+    /* Responsive */
+    @media (max-width: 1360px) {
+      .kpi-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .glossary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1140px) {
+      .kpi-4, .kpi-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cg-2, .cg-split, .cg-split-r, .runway-grid { grid-template-columns: minmax(0, 1fr); }
+      .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .sidebar { position: fixed; top: 0; left: 0; bottom: 0; transform: translateX(-100%); width: var(--sidebar-w) !important; }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .sidebar.mobile-open + .sidebar-backdrop { display: block; }
+      .glossary-grid, .module-grid { grid-template-columns: minmax(0, 1fr); }
+      .status-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-head">
+        <div class="brand-mark"><i class="fa-solid fa-compass-drafting"></i></div>
+        <div class="brand-text">
+          <div class="brand-title">Sales Analytics</div>
+          <div class="brand-sub">Salesforce CRM Suite</div>
+        </div>
+      </div>
+
+      <div class="sb-section">CRM Intelligence</div>
+      <ul class="nav-list" id="navList">
+        <li class="nav-item active" data-tab="tab-exec" title="Executive Summary"><i class="fa-solid fa-house"></i><span class="nav-label">Executive Summary</span></li>
+        <li class="nav-item" data-tab="tab-hygiene" title="CRM Data Hygiene"><i class="fa-solid fa-broom"></i><span class="nav-label">CRM Data Hygiene</span></li>
+        <li class="nav-item" data-tab="tab-unpicked" title="Unpicked Researched Opps"><i class="fa-solid fa-inbox"></i><span class="nav-label">Unpicked Researched Opps</span></li>
+        <li class="nav-item" data-tab="tab-lost" title="High-Score Lost & Unqualified"><i class="fa-solid fa-circle-xmark"></i><span class="nav-label">High-Score Lost &amp; Unqual.</span></li>
+        <li class="nav-item" data-tab="tab-icp" title="FY2026 ICP & Stage Tracker"><i class="fa-solid fa-layer-group"></i><span class="nav-label">FY2026 ICP &amp; Stage</span></li>
+        <li class="nav-item" data-tab="tab-rep" title="Rep & SVP Hierarchy Tracker"><i class="fa-solid fa-sitemap"></i><span class="nav-label">Rep &amp; SVP Tracker</span></li>
+        <li class="nav-item" data-tab="tab-product" title="Product & Sub-Region Trend"><i class="fa-solid fa-cubes"></i><span class="nav-label">Product &amp; Sub-Region</span></li>
+        <li class="nav-item" data-tab="tab-tickets" title="Pre-Sales Ticket Coverage"><i class="fa-solid fa-ticket"></i><span class="nav-label">Ticket Coverage &amp; Runway</span></li>
+        <li class="nav-item" data-tab="tab-stats" title="Correlation & Regression"><i class="fa-solid fa-chart-line"></i><span class="nav-label">Correlation &amp; Regression</span></li>
+        <li class="nav-item" data-tab="tab-glossary" title="Glossary & SF Lineage"><i class="fa-solid fa-book-open"></i><span class="nav-label">Glossary &amp; Formulas</span></li>
+      </ul>
+
+      <div class="sb-footer">
+        <a class="portfolio-link" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github"></i>
+          <span class="sb-footer-text">Back to Portfolio Repo</span>
+        </a>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Column -->
+    <div class="main-wrap">
+      <!-- Single-Row Topbar with Cascading Slicers -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="toggle-btn" id="sidebarToggle" aria-label="Toggle Sidebar"><i class="fa-solid fa-bars"></i></button>
+          <div class="page-heading">
+            <div class="page-title" id="topbarTitle">Executive Summary</div>
+            <div class="page-sub">Sales Analytics Dashboard · Salesforce CRM</div>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="slicer-group">
+            <label class="slicer-label" for="s-svp">SVP</label>
+            <select class="slicer-select" id="s-svp">
+              <option value="all">All SVPs</option>
+              <option value="Claire Bennett">Claire Bennett</option>
+              <option value="Henrik Lindholm">Henrik Lindholm</option>
+              <option value="Rohan Kulkarni">Rohan Kulkarni</option>
+            </select>
+          </div>
+          <div class="slicer-group">
+            <label class="slicer-label" for="s-region">Region</label>
+            <select class="slicer-select" id="s-region">
+              <option value="all">All Regions</option>
+              <option value="North America">North America</option>
+              <option value="EMEA">EMEA</option>
+              <option value="APAC">APAC</option>
+            </select>
+          </div>
+          <div class="slicer-group">
+            <label class="slicer-label" for="s-team">Team</label>
+            <select class="slicer-select" id="s-team"></select>
+          </div>
+          <div class="slicer-group">
+            <label class="slicer-label" for="s-icp">ICP</label>
+            <select class="slicer-select" id="s-icp">
+              <option value="all">All Tiers</option>
+              <option value="Tier 1 Strategic">Tier 1 Strategic</option>
+              <option value="Tier 2 Enterprise">Tier 2 Enterprise</option>
+              <option value="Tier 3 Mid-Market">Tier 3 Mid-Market</option>
+              <option value="Tier 4 Non-ICP">Tier 4 Non-ICP</option>
+            </select>
+          </div>
+          <div class="slicer-group">
+            <label class="slicer-label" for="s-qtr">Close</label>
+            <select class="slicer-select" id="s-qtr">
+              <option value="all">FY2026 All</option>
+              <option value="Q1">Q1 2026</option>
+              <option value="Q2">Q2 2026</option>
+              <option value="Q3">Q3 2026</option>
+              <option value="Q4">Q4 2026</option>
+            </select>
+          </div>
+          <button class="btn" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+          <span class="status-pill"><span class="status-dot"></span>Live CRM</span>
+        </div>
+      </header>
+
+      <!-- Single Scroll Container -->
+      <main class="content-area" id="contentArea">
+        <div class="content-inner">
+
+          <!-- Scope Summary Strip -->
+          <div class="context-bar">
+            <div><strong id="scopeLabel">Global CRM Scope:</strong> <span id="scopeStats">Loading telemetry…</span></div>
+            <div class="ctx-tags" id="scopeChips"></div>
+          </div>
+
+          <!-- ===============================================================
+               TAB 1: EXECUTIVE SUMMARY
+               =============================================================== -->
+          <section id="tab-exec" class="tab-pane active">
+            <div class="exec-hero">
+              <div>
+                <div class="hero-eyebrow"><i class="fa-solid fa-bolt"></i> End-to-End Salesforce Commercial Intelligence</div>
+                <h1>Sales Analytics Dashboard</h1>
+                <p>Actionable governance across CRM data hygiene, research-to-sales leakage, high-score loss post-mortems, FY2026 ICP &amp; SVP tracking, B2B SaaS product adoption, ticket runway days, and live OLS correlation modeling.</p>
+              </div>
+              <div class="hero-actions">
+                <button class="btn btn-teal" onclick="switchTab('tab-unpicked')"><i class="fa-solid fa-inbox"></i> Rescue Unpicked Deals</button>
+                <button class="btn btn-indigo" onclick="switchTab('tab-stats')"><i class="fa-solid fa-chart-line"></i> Open Regression Lab</button>
+              </div>
+            </div>
+
+            <div class="kpi-grid kpi-6">
+              <div class="card kpi-card" style="--card-accent:#0F766E;--icon-bg:rgba(15,118,110,0.10);">
+                <div class="kpi-top"><div class="kpi-title">CRM Hygiene Score</div><div class="kpi-icon"><i class="fa-solid fa-broom"></i></div></div>
+                <div class="kpi-value-row"><div class="kpi-value" id="ek-hyg">84.2%</div><svg class="kpi-spark" viewBox="0 0 60 22"><polyline fill="none" stroke="#0F766E" stroke-width="2" points="2,18 14,15 26,13 38,10 50,7 58,5"/></svg></div>
+                <div class="kpi-foot"><span class="pos">+4.8 pts</span> vs Q1 baseline</div>
+              </div>
+              <div class="card kpi-card" style="--card-accent:#D97706;--icon-bg:rgba(217,119,6,0.12);">
+                <div class="kpi-top"><div class="kpi-title">Unpicked High-Score ACV</div><div class="kpi-icon"><i class="fa-solid fa-inbox"></i></div></div>
+                <div class="kpi-value-row"><div class="kpi-value" id="ek-unp">$6.4M</div><svg class="kpi-spark" viewBox="0 0 60 22"><polyline fill="none" stroke="#D97706" stroke-width="2" points="2,6 14,9 26,8 38,13 50,15 58,14"/></svg></div>
+                <div class="kpi-foot"><span class="warn">Research done</span> · idle ≥14d</div>
+              </div>
+              <div class="card kpi-card" style="--card-accent:#E11D48;--icon-bg:rgba(225,29,72,0.11);">
+                <div class="kpi-top"><div class="kpi-title">High-Score Lost ACV</div><div class="kpi-icon"><i class="fa-solid fa-circle-xmark"></i></div></div>
+                <div class="kpi-value-row"><div class="kpi-value" id="ek-lost">$4.9M</div><svg class="kpi-spark" viewBox="0 0 60 22"><polyline fill="none" stroke="#E11D48" stroke-width="2" points="2,14 14,10 26,12 38,7 50,9 58,6"/></svg></div>
+                <div class="kpi-foot"><span class="neg">Win-back pool</span> flagged</div>
+              </div>
+              <div class="card kpi-card" style="--card-accent:#4338CA;--icon-bg:rgba(67,56,202,0.10);">
+                <div class="kpi-top"><div class="kpi-title">FY2026 Open Pipeline</div><div class="kpi-icon"><i class="fa-solid fa-layer-group"></i></div></div>
+                <div class="kpi-value-row"><div class="kpi-value" id="ek-pipe">$38.6M</div><svg class="kpi-spark" viewBox="0 0 60 22"><polyline fill="none" stroke="#4338CA" stroke-width="2" points="2,17 14,14 26,12 38,11 50,6 58,4"/></svg></div>
+                <div class="kpi-foot" id="ek-pipe-sub">Tier 1–2 share: 66%</div>
+              </div>
+              <div class="card kpi-card" style="--card-accent:#0284C7;--icon-bg:rgba(2,132,199,0.11);">
+                <div class="kpi-top"><div class="kpi-title">Avg Products / Account</div><div class="kpi-icon"><i class="fa-solid fa-cubes"></i></div></div>
+                <div class="kpi-value-row"><div class="kpi-value" id="ek-prod">2.8</div><svg class="kpi-spark" viewBox="0 0 60 22"><polyline fill="none" stroke="#0284C7" stroke-width="2" points="2,18 14,16 26,14 38,11 50,9 58,6"/></svg></div>
+                <div class="kpi-foot">6 B2B SaaS SKUs tracked</div>
+              </div>
+              <div class="card kpi-card" style="--card-accent:#059669;--icon-bg:rgba(5,150,105,0.12);">
+                <div class="kpi-top"><div class="kpi-title">Ticket Runway Days</div><div class="kpi-icon"><i class="fa-solid fa-ticket"></i></div></div>
+                <div class="kpi-value-row"><div class="kpi-value" id="ek-run">9.4d</div><svg class="kpi-spark" viewBox="0 0 60 22"><polyline fill="none" stroke="#059669" stroke-width="2" points="2,12 14,10 26,11 38,9 50,10 58,8"/></svg></div>
+                <div class="kpi-foot">Healthy buffer: 5–12 days</div>
+              </div>
+            </div>
+
+            <div class="charts-grid cg-split last-row">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Score-Based Revenue Leakage Funnel ($M)</div>
+                    <div class="card-subtitle">Tracks researched opportunities from completion through unpicked stall to closed-lost/unqualified leakage</div>
+                  </div>
+                  <span class="card-pill">Core Narrative</span>
+                </div>
+                <div class="chart-box sm"><canvas id="ch-exec-funnel"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Explore All 9 Analytical Modules</div>
+                    <div class="card-subtitle">Single-click navigation across every Salesforce CRM report</div>
+                  </div>
+                  <span class="card-pill">Directory</span>
+                </div>
+                <div class="module-grid">
+                  <div class="module-tile" onclick="switchTab('tab-hygiene')"><div class="mt-head"><div class="mt-icon" style="background:var(--teal-soft);color:var(--teal);"><i class="fa-solid fa-broom"></i></div><span class="mt-tag">Report 01</span></div><div><div class="mt-title">CRM Data Hygiene</div><div class="mt-desc">Missing Opp, Account &amp; PSD fields with remediation queue</div></div><div class="mt-foot"><span>Open module</span><i class="fa-solid fa-arrow-right"></i></div></div>
+                  <div class="module-tile" onclick="switchTab('tab-unpicked')"><div class="mt-head"><div class="mt-icon" style="background:var(--amber-soft);color:var(--amber);"><i class="fa-solid fa-inbox"></i></div><span class="mt-tag">Report 02</span></div><div><div class="mt-title">Unpicked Opps</div><div class="mt-desc">Research done · idle/stuck quadrant &amp; Golden Zone rescue</div></div><div class="mt-foot"><span>Open module</span><i class="fa-solid fa-arrow-right"></i></div></div>
+                  <div class="module-tile" onclick="switchTab('tab-lost')"><div class="mt-head"><div class="mt-icon" style="background:var(--rose-soft);color:var(--rose);"><i class="fa-solid fa-circle-xmark"></i></div><span class="mt-tag">Report 03</span></div><div><div class="mt-title">High-Score Lost</div><div class="mt-desc">Loss Pareto root-cause &amp; win-back eligibility queue</div></div><div class="mt-foot"><span>Open module</span><i class="fa-solid fa-arrow-right"></i></div></div>
+                  <div class="module-tile" onclick="switchTab('tab-icp')"><div class="mt-head"><div class="mt-icon" style="background:var(--indigo-soft);color:var(--indigo);"><i class="fa-solid fa-layer-group"></i></div><span class="mt-tag">Report 04</span></div><div><div class="mt-title">FY2026 ICP &amp; Stage</div><div class="mt-desc">Tier × stage mix, close quarters &amp; slipped close dates</div></div><div class="mt-foot"><span>Open module</span><i class="fa-solid fa-arrow-right"></i></div></div>
+                  <div class="module-tile" onclick="switchTab('tab-rep')"><div class="mt-head"><div class="mt-icon" style="background:var(--sky-soft);color:var(--sky);"><i class="fa-solid fa-sitemap"></i></div><span class="mt-tag">Report 05</span></div><div><div class="mt-title">Rep &amp; SVP Tracker</div><div class="mt-desc">Team, SVP hierarchy rollups &amp; quota coverage ratios</div></div><div class="mt-foot"><span>Open module</span><i class="fa-solid fa-arrow-right"></i></div></div>
+                  <div class="module-tile" onclick="switchTab('tab-product')"><div class="mt-head"><div class="mt-icon" style="background:var(--emerald-soft);color:var(--emerald);"><i class="fa-solid fa-cubes"></i></div><span class="mt-tag">Report 06</span></div><div><div class="mt-title">Product × Sub-Region</div><div class="mt-desc">B2B SaaS adoption heatmap &amp; cross-sell whitespace plays</div></div><div class="mt-foot"><span>Open module</span><i class="fa-solid fa-arrow-right"></i></div></div>
+                  <div class="module-tile" onclick="switchTab('tab-tickets')"><div class="mt-head"><div class="mt-icon" style="background:var(--teal-soft);color:var(--teal-dark);"><i class="fa-solid fa-ticket"></i></div><span class="mt-tag">Report 07</span></div><div><div class="mt-title">Ticket Runway</div><div class="mt-desc">Open backlog, tickets/rep/week &amp; regional runway days</div></div><div class="mt-foot"><span>Open module</span><i class="fa-solid fa-arrow-right"></i></div></div>
+                  <div class="module-tile" onclick="switchTab('tab-stats')"><div class="mt-head"><div class="mt-icon" style="background:var(--indigo-soft);color:var(--indigo);"><i class="fa-solid fa-chart-line"></i></div><span class="mt-tag">Stats Lab</span></div><div><div class="mt-title">Correlation &amp; OLS</div><div class="mt-desc">Live scatter, 95% CI, 6×6 r-matrix, betas &amp; residuals</div></div><div class="mt-foot"><span>Open module</span><i class="fa-solid fa-arrow-right"></i></div></div>
+                  <div class="module-tile" onclick="switchTab('tab-glossary')"><div class="mt-head"><div class="mt-icon" style="background:var(--amber-soft);color:#B45309;"><i class="fa-solid fa-book-open"></i></div><span class="mt-tag">Reference</span></div><div><div class="mt-title">Glossary &amp; Formulas</div><div class="mt-desc">21 formulas, thresholds &amp; 6 Salesforce CRM objects</div></div><div class="mt-foot"><span>Open module</span><i class="fa-solid fa-arrow-right"></i></div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               TAB 2: CRM DATA HYGIENE (Opp, Account, PSD)
+               =============================================================== -->
+          <section id="tab-hygiene" class="tab-pane">
+            <div class="kpi-grid kpi-4">
+              <div class="card kpi-card" style="--card-accent:#0F766E;"><div class="kpi-top"><div class="kpi-title">Opportunity Completeness</div><div class="kpi-icon"><i class="fa-solid fa-briefcase"></i></div></div><div class="kpi-value" id="hk-opp">86.4%</div><div class="kpi-foot">8 critical fields audited</div></div>
+              <div class="card kpi-card" style="--card-accent:#4338CA;--icon-bg:var(--indigo-soft);"><div class="kpi-top"><div class="kpi-title">Account Completeness</div><div class="kpi-icon"><i class="fa-solid fa-building"></i></div></div><div class="kpi-value" id="hk-acct">81.8%</div><div class="kpi-foot">6 firmographic fields audited</div></div>
+              <div class="card kpi-card" style="--card-accent:#0284C7;--icon-bg:var(--sky-soft);"><div class="kpi-top"><div class="kpi-title">PSD Ticket Completeness</div><div class="kpi-icon"><i class="fa-solid fa-ticket"></i></div></div><div class="kpi-value" id="hk-psd">84.5%</div><div class="kpi-foot">6 pre-sales fields audited</div></div>
+              <div class="card kpi-card" style="--card-accent:#E11D48;--icon-bg:var(--rose-soft);"><div class="kpi-top"><div class="kpi-title">ACV Tied to Dirty Records</div><div class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></div></div><div class="kpi-value" id="hk-acv">$7.8M</div><div class="kpi-foot"><span class="neg">≥2 blank</span> mandatory fields</div></div>
+            </div>
+
+            <div class="charts-grid cg-split">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Missing-Field Rate (%) by Salesforce Object</div>
+                    <div class="card-subtitle">Highlights top blank fields degrading forecast accuracy &amp; scoring across Opp, Account &amp; PSD</div>
+                  </div>
+                  <span class="card-pill">Heatmap</span>
+                </div>
+                <div id="hygieneHeatmap" style="overflow-x:auto;flex:1 0 auto;"></div>
+                <div class="insight-callout" style="margin-top:10px;">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <div><strong>Biggest Hygiene Gap:</strong> Missing <strong>Next Step (24%)</strong> &amp; <strong>Primary Contact Role (21%)</strong> on Opportunities drive forecasting blind spots, while <strong>22% blank Annual Revenue</strong> on Accounts distorts ICP tier scoring.</div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Data Completeness % by Team / Pod</div>
+                    <div class="card-subtitle">Composite hygiene score compared against 90% RevOps governance target</div>
+                  </div>
+                  <span class="card-pill">Coaching</span>
+                </div>
+                <div class="chart-box sm"><canvas id="ch-hyg-team"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card last-row">
+              <div class="table-toolbar">
+                <div>
+                  <div class="card-title">Actionable Dirty Records Remediation Queue</div>
+                  <div class="card-sub">Highest-ACV incomplete Opp, Account &amp; PSD records awaiting enrichment</div>
+                </div>
+                <div class="toolbar-actions">
+                  <div class="pill-group" id="hygObjPills">
+                    <button class="filter-pill active" data-obj="All">All Objects</button>
+                    <button class="filter-pill" data-obj="Opportunity">Opportunity</button>
+                    <button class="filter-pill" data-obj="Account">Account</button>
+                    <button class="filter-pill" data-obj="PSD">PSD</button>
+                  </div>
+                  <button class="btn btn-teal" onclick="exportCSV('hygiene')"><i class="fa-solid fa-download"></i> Export CSV</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Object</th><th>Record ID / Account</th><th>Team · Region</th><th>Owner</th><th>Missing Fields</th><th>Pipeline ACV</th><th>Severity</th></tr></thead>
+                  <tbody id="hygTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               TAB 3: UNPICKED RESEARCHED OPPORTUNITIES
+               =============================================================== -->
+          <section id="tab-unpicked" class="tab-pane">
+            <div class="kpi-grid kpi-4">
+              <div class="card kpi-card" style="--card-accent:#D97706;--icon-bg:var(--amber-soft);"><div class="kpi-top"><div class="kpi-title">Total Unpicked Opps</div><div class="kpi-icon"><i class="fa-solid fa-inbox"></i></div></div><div class="kpi-value" id="uk-cnt">184</div><div class="kpi-foot">Research completed · idle ≥14d</div></div>
+              <div class="card kpi-card" style="--card-accent:#E11D48;--icon-bg:var(--rose-soft);"><div class="kpi-top"><div class="kpi-title">Golden-Zone Opps (Hi×Hi)</div><div class="kpi-icon"><i class="fa-solid fa-gem"></i></div></div><div class="kpi-value" id="uk-gold">46</div><div class="kpi-foot">Acct ≥75 &amp; Opp ≥75 score</div></div>
+              <div class="card kpi-card" style="--card-accent:#0F766E;"><div class="kpi-top"><div class="kpi-title">Unpicked Researched ACV</div><div class="kpi-icon"><i class="fa-solid fa-sack-dollar"></i></div></div><div class="kpi-value" id="uk-acv">$9.8M</div><div class="kpi-foot" id="uk-gold-acv">$4.6M in Golden Zone</div></div>
+              <div class="card kpi-card" style="--card-accent:#4338CA;--icon-bg:var(--indigo-soft);"><div class="kpi-top"><div class="kpi-title">Avg Idle Since Research</div><div class="kpi-icon"><i class="fa-solid fa-hourglass-half"></i></div></div><div class="kpi-value" id="uk-days">26.4d</div><div class="kpi-foot">Target pickup SLA: &lt;5 days</div></div>
+            </div>
+
+            <div class="charts-grid cg-split">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">2×2 Score Quadrant: Account Score × Opp Score</div>
+                    <div class="card-subtitle">Bubble size represents deal ACV ($K). Top-right quadrant = urgent <strong>Golden Zone</strong> rescue deals.</div>
+                  </div>
+                  <span class="card-pill">Quadrant</span>
+                </div>
+                <div class="chart-box md"><canvas id="ch-unp-quad"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Unpicked Deals by Inactivity Aging Bucket</div>
+                    <div class="card-subtitle">Elapsed days since PSD research delivered without AE progression</div>
+                  </div>
+                  <span class="card-pill">Aging</span>
+                </div>
+                <div class="chart-box md"><canvas id="ch-unp-age"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card last-row">
+              <div class="table-toolbar">
+                <div>
+                  <div class="card-title">Unpicked Researched Opportunities — Rescue Queue</div>
+                  <div class="card-sub">Filter by score quadrant to prioritize Golden-Zone outreach during weekly pipeline reviews</div>
+                </div>
+                <div class="toolbar-actions">
+                  <div class="pill-group" id="unpQuadPills">
+                    <button class="filter-pill active" data-q="All">All</button>
+                    <button class="filter-pill" data-q="Golden Zone">Golden Zone</button>
+                    <button class="filter-pill" data-q="High Acct / Low Opp">Hi Acct</button>
+                    <button class="filter-pill" data-q="Low Acct / High Opp">Hi Opp</button>
+                  </div>
+                  <button class="btn btn-teal" onclick="exportCSV('unpicked')"><i class="fa-solid fa-download"></i> Export CSV</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Account / Opportunity</th><th>Team · Region</th><th>Assigned Rep</th><th>Stage</th><th>Acct Score</th><th>Opp Score</th><th>Idle Days</th><th>ACV</th><th>Quadrant</th></tr></thead>
+                  <tbody id="unpTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               TAB 4: HIGH-SCORE CLOSED LOST & CLOSED UNQUALIFIED
+               =============================================================== -->
+          <section id="tab-lost" class="tab-pane">
+            <div class="kpi-grid kpi-4">
+              <div class="card kpi-card" style="--card-accent:#E11D48;--icon-bg:var(--rose-soft);"><div class="kpi-top"><div class="kpi-title">High-Score Lost Opps</div><div class="kpi-icon"><i class="fa-solid fa-circle-xmark"></i></div></div><div class="kpi-value" id="lk-cnt">118</div><div class="kpi-foot">Acct ≥75 or Opp ≥75 at close</div></div>
+              <div class="card kpi-card" style="--card-accent:#D97706;--icon-bg:var(--amber-soft);"><div class="kpi-top"><div class="kpi-title">Total Lost ACV Leakage</div><div class="kpi-icon"><i class="fa-solid fa-fire"></i></div></div><div class="kpi-value" id="lk-acv">$7.4M</div><div class="kpi-foot" id="lk-split">Lost 72% · Unqual. 28%</div></div>
+              <div class="card kpi-card" style="--card-accent:#4338CA;--icon-bg:var(--indigo-soft);"><div class="kpi-top"><div class="kpi-title">Top Loss Reason</div><div class="kpi-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div></div><div class="kpi-value" id="lk-reason" style="font-size:18px;">No Decision</div><div class="kpi-foot" id="lk-reason-sub">33% of high-score losses</div></div>
+              <div class="card kpi-card" style="--card-accent:#059669;--icon-bg:var(--emerald-soft);"><div class="kpi-top"><div class="kpi-title">Win-Back Eligible</div><div class="kpi-icon"><i class="fa-solid fa-rotate"></i></div></div><div class="kpi-value" id="lk-wb">42</div><div class="kpi-foot">Closed &gt;90d · high ICP fit</div></div>
+            </div>
+
+            <div class="charts-grid cg-2">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Loss Reason Pareto (Closed-Lost vs. Unqualified)</div>
+                    <div class="card-subtitle">Root-cause breakdown isolating controllable execution failures</div>
+                  </div>
+                  <span class="card-pill">Post-Mortem</span>
+                </div>
+                <div class="chart-box sm"><canvas id="ch-lost-reason"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Stage Reached Before Loss &amp; Outcome Split</div>
+                    <div class="card-subtitle">Shows late-stage drop-off where pre-sales effort was already sunk</div>
+                  </div>
+                  <span class="card-pill">Sunk Cost</span>
+                </div>
+                <div class="chart-box sm"><canvas id="ch-lost-stage"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card last-row">
+              <div class="table-toolbar">
+                <div>
+                  <div class="card-title">High-Score Win-Back &amp; Post-Mortem Queue</div>
+                  <div class="card-sub">Prime re-engagement accounts sorted by ACV despite Closed-Lost or Closed-Unqualified status</div>
+                </div>
+                <div class="toolbar-actions">
+                  <div class="pill-group" id="lostOutPills">
+                    <button class="filter-pill active" data-out="All">All</button>
+                    <button class="filter-pill" data-out="Closed Lost">Closed Lost</button>
+                    <button class="filter-pill" data-out="Closed Unqualified">Unqualified</button>
+                  </div>
+                  <button class="btn btn-teal" onclick="exportCSV('lost')"><i class="fa-solid fa-download"></i> Export CSV</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Account / Opportunity</th><th>Outcome</th><th>Stage Reached</th><th>Reason Code</th><th>Acct / Opp Score</th><th>ACV</th><th>Closed</th><th>Win-Back</th></tr></thead>
+                  <tbody id="lostTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               TAB 5: FY2026 ICP TIER & STAGE TRACKER
+               =============================================================== -->
+          <section id="tab-icp" class="tab-pane">
+            <div class="kpi-grid kpi-4">
+              <div class="card kpi-card" style="--card-accent:#0F766E;"><div class="kpi-top"><div class="kpi-title">FY2026 Open Pipeline</div><div class="kpi-icon"><i class="fa-solid fa-vault"></i></div></div><div class="kpi-value" id="ik-acv">$38.6M</div><div class="kpi-foot" id="ik-cnt">642 open opps closing FY26</div></div>
+              <div class="card kpi-card" style="--card-accent:#4338CA;--icon-bg:var(--indigo-soft);"><div class="kpi-top"><div class="kpi-title">Tier 1 &amp; 2 ICP Share</div><div class="kpi-icon"><i class="fa-solid fa-crown"></i></div></div><div class="kpi-value" id="ik-top">66.4%</div><div class="kpi-foot">Strategic enterprise focus</div></div>
+              <div class="card kpi-card" style="--card-accent:#059669;--icon-bg:var(--emerald-soft);"><div class="kpi-top"><div class="kpi-title">Late-Stage (VP + Negot.)</div><div class="kpi-icon"><i class="fa-solid fa-flag-checkered"></i></div></div><div class="kpi-value" id="ik-late">$14.2M</div><div class="kpi-foot">Closest to FY26 booking</div></div>
+              <div class="card kpi-card" style="--card-accent:#E11D48;--icon-bg:var(--rose-soft);"><div class="kpi-top"><div class="kpi-title">Past-Due Close Dates</div><div class="kpi-icon"><i class="fa-solid fa-calendar-xmark"></i></div></div><div class="kpi-value" id="ik-slip">58</div><div class="kpi-foot"><span class="neg">Close &lt; Today</span> still open</div></div>
+            </div>
+
+            <div class="charts-grid cg-2">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">FY2026 Open ACV ($M): ICP Tier × Current Stage</div>
+                    <div class="card-subtitle">Stacked stage maturity confirming where strategic ICP deals sit today</div>
+                  </div>
+                  <span class="card-pill">ICP × Stage</span>
+                </div>
+                <div class="chart-box sm"><canvas id="ch-icp-stage"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Close-Quarter Pacing (Q1–Q4 FY2026)</div>
+                    <div class="card-subtitle">Unweighted ACV ($M) split across ICP Tiers by expected close quarter</div>
+                  </div>
+                  <span class="card-pill">Quarterly</span>
+                </div>
+                <div class="chart-box sm"><canvas id="ch-icp-qtr"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card last-row">
+              <div class="table-toolbar">
+                <div>
+                  <div class="card-title">FY2026 ICP × Stage Summary &amp; Past-Due Close Watchlist</div>
+                  <div class="card-sub">Rollup matrix verifying deal counts and ACV alongside flagged slipped close dates</div>
+                </div>
+                <span class="card-pill">FY2026 Open</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>ICP Tier</th><th>Discovery</th><th>Qualification</th><th>Solution Fit</th><th>Value Proof</th><th>Negotiation</th><th>Total ACV</th><th>Past-Due Opps</th></tr></thead>
+                  <tbody id="icpMatrixBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               TAB 6: REP & SVP HIERARCHY TRACKER (FY2026 Close Date)
+               =============================================================== -->
+          <section id="tab-rep" class="tab-pane">
+            <div class="kpi-grid kpi-4">
+              <div class="card kpi-card" style="--card-accent:#0F766E;"><div class="kpi-top"><div class="kpi-title">Active Reps in Hierarchy</div><div class="kpi-icon"><i class="fa-solid fa-users"></i></div></div><div class="kpi-value" id="rk-reps">12</div><div class="kpi-foot" id="rk-svps">3 SVPs · 8 sales pods</div></div>
+              <div class="card kpi-card" style="--card-accent:#4338CA;--icon-bg:var(--indigo-soft);"><div class="kpi-top"><div class="kpi-title">FY2026 Pipeline ACV</div><div class="kpi-icon"><i class="fa-solid fa-sack-dollar"></i></div></div><div class="kpi-value" id="rk-pipe">$38.6M</div><div class="kpi-foot">Filtered by SVP / Team / Region</div></div>
+              <div class="card kpi-card" style="--card-accent:#059669;--icon-bg:var(--emerald-soft);"><div class="kpi-top"><div class="kpi-title">Avg Quota Coverage</div><div class="kpi-icon"><i class="fa-solid fa-gauge-high"></i></div></div><div class="kpi-value" id="rk-cov">3.4×</div><div class="kpi-foot">Healthy benchmark: ≥3.0×</div></div>
+              <div class="card kpi-card" style="--card-accent:#D97706;--icon-bg:var(--amber-soft);"><div class="kpi-top"><div class="kpi-title">Slipped Close Opps</div><div class="kpi-icon"><i class="fa-solid fa-clock-rotate-left"></i></div></div><div class="kpi-value" id="rk-slip">58</div><div class="kpi-foot">Requires close-date refresh</div></div>
+            </div>
+
+            <div class="charts-grid cg-split">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">FY2026 Open Pipeline by Sales Rep ($M) — Stage Stacked</div>
+                    <div class="card-subtitle">Sorted descending to expose top pipeline owners vs. coverage gaps</div>
+                  </div>
+                  <span class="card-pill">SVP → AE</span>
+                </div>
+                <div class="chart-box md"><canvas id="ch-rep-stage"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">SVP / Region Quota Coverage Ratio (×)</div>
+                    <div class="card-subtitle">Active open pipeline divided by remaining FY2026 quota target</div>
+                  </div>
+                  <span class="card-pill">3.0× Target</span>
+                </div>
+                <div class="chart-box md"><canvas id="ch-rep-svp"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card last-row">
+              <div class="table-toolbar">
+                <div>
+                  <div class="card-title">Sales Rep FY2026 Accountability Scorecard</div>
+                  <div class="card-sub">Linked directly to topbar SVP, Team, Region &amp; Close Quarter cascading slicers</div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Sales Rep</th><th>SVP</th><th>Team / Pod</th><th>Region</th><th>Open Opps</th><th>CY26 Pipeline</th><th>Quota Target</th><th>Coverage</th><th>Slipped</th></tr></thead>
+                  <tbody id="repScoreBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               TAB 7: PRODUCT & SUB-REGION TREND (Generic B2B SaaS)
+               =============================================================== -->
+          <section id="tab-product" class="tab-pane">
+            <div class="kpi-grid kpi-4">
+              <div class="card kpi-card" style="--card-accent:#0F766E;"><div class="kpi-top"><div class="kpi-title">Leading SaaS Product</div><div class="kpi-icon"><i class="fa-solid fa-crown"></i></div></div><div class="kpi-value" style="font-size:19px;" id="pk-top">Core Platform</div><div class="kpi-foot" id="pk-top-sub">74% account penetration</div></div>
+              <div class="card kpi-card" style="--card-accent:#4338CA;--icon-bg:var(--indigo-soft);"><div class="kpi-top"><div class="kpi-title">Fastest-Growing SKU</div><div class="kpi-icon"><i class="fa-solid fa-arrow-trend-up"></i></div></div><div class="kpi-value" style="font-size:19px;">Analytics Suite</div><div class="kpi-foot"><span class="pos">+34% YoY</span> usage growth</div></div>
+              <div class="card kpi-card" style="--card-accent:#0284C7;--icon-bg:var(--sky-soft);"><div class="kpi-top"><div class="kpi-title">Active Multi-SKU Accounts</div><div class="kpi-icon"><i class="fa-solid fa-cubes"></i></div></div><div class="kpi-value" id="pk-multi">61.8%</div><div class="kpi-foot">Using ≥2 products</div></div>
+              <div class="card kpi-card" style="--card-accent:#D97706;--icon-bg:var(--amber-soft);"><div class="kpi-top"><div class="kpi-title">Cross-Sell Whitespace</div><div class="kpi-icon"><i class="fa-solid fa-puzzle-piece"></i></div></div><div class="kpi-value" id="pk-ws">$11.4M</div><div class="kpi-foot">Estimated expansion ARR</div></div>
+            </div>
+
+            <div class="charts-grid cg-2">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">12-Month Product Usage Trend (Active Accounts)</div>
+                    <div class="card-subtitle">Tracks adoption velocity across all 6 B2B SaaS products</div>
+                  </div>
+                  <span class="card-pill">Jan–Dec</span>
+                </div>
+                <div class="chart-box sm"><canvas id="ch-prod-trend"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Open Opp ACV ($M) vs. Active Accounts by Product</div>
+                    <div class="card-subtitle">Dual-axis comparison pairing existing footprint with pipeline demand</div>
+                  </div>
+                  <span class="card-pill">Demand</span>
+                </div>
+                <div class="chart-box sm"><canvas id="ch-prod-acv"></canvas></div>
+              </div>
+            </div>
+
+            <div class="charts-grid cg-split last-row">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Sub-Region × Product Adoption Heatmap (% Accounts)</div>
+                    <div class="card-subtitle">Darker teal = mature penetration; pale cells = expansion whitespace</div>
+                  </div>
+                  <span class="card-pill">8 Sub-Regions</span>
+                </div>
+                <div id="prodHeatmap" style="overflow-x:auto;flex:1 0 auto;"></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Top Cross-Sell Whitespace Plays</div>
+                    <div class="card-subtitle">High-fit installed base with zero open opps for paired SKU</div>
+                  </div>
+                  <span class="card-pill">Expansion</span>
+                </div>
+                <div class="table-wrap" style="margin-bottom:10px;">
+                  <table>
+                    <thead><tr><th>Sub-Region</th><th>Missing SKU</th><th>Target Accts</th><th>Est. ARR</th></tr></thead>
+                    <tbody id="wsTableBody"></tbody>
+                  </table>
+                </div>
+                <div class="insight-callout">
+                  <i class="fa-solid fa-sparkles"></i>
+                  <div><strong>Whitespace Signal:</strong> <strong>DACH &amp; SEA</strong> show strong <em>Core Platform</em> adoption (&gt;68%) but lag on <em>Security Shield</em> and <em>Automation Hub</em> (&lt;35%) — highest-leverage bundle campaign for Q1–Q2.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               TAB 8: PRE-SALES TICKETS COVERAGE & RUNWAY DAYS
+               =============================================================== -->
+          <section id="tab-tickets" class="tab-pane">
+            <div class="kpi-grid kpi-4">
+              <div class="card kpi-card" style="--card-accent:#0F766E;"><div class="kpi-top"><div class="kpi-title">Open Pre-Sales Tickets</div><div class="kpi-icon"><i class="fa-solid fa-ticket"></i></div></div><div class="kpi-value" id="tk-open">412</div><div class="kpi-foot">Active PSD queue across regions</div></div>
+              <div class="card kpi-card" style="--card-accent:#4338CA;--icon-bg:var(--indigo-soft);"><div class="kpi-top"><div class="kpi-title">Avg Tickets / Rep / Week</div><div class="kpi-icon"><i class="fa-solid fa-gauge"></i></div></div><div class="kpi-value" id="tk-rpw">14.2</div><div class="kpi-foot">Target throughput: 12–16 / wk</div></div>
+              <div class="card kpi-card" style="--card-accent:#059669;--icon-bg:var(--emerald-soft);"><div class="kpi-top"><div class="kpi-title">Avg Runway Days</div><div class="kpi-icon"><i class="fa-solid fa-plane-departure"></i></div></div><div class="kpi-value" id="tk-run">9.4d</div><div class="kpi-foot">Optimal buffer: 5–12 days</div></div>
+              <div class="card kpi-card" style="--card-accent:#E11D48;--icon-bg:var(--rose-soft);"><div class="kpi-top"><div class="kpi-title">Backlog Over 14 Days</div><div class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></div></div><div class="kpi-value" id="tk-old">38</div><div class="kpi-foot"><span class="neg">9.2%</span> SLA escalation risk</div></div>
+            </div>
+
+            <div class="charts-grid cg-2">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Open Tickets &amp; Tickets / Rep / Week by Region</div>
+                    <div class="card-subtitle">Bar = open backlog · Line = weekly throughput per active pre-sales rep</div>
+                  </div>
+                  <span class="card-pill">Demand vs Pace</span>
+                </div>
+                <div class="chart-box sm"><canvas id="ch-tkt-reg"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Ticket Queue Aging Buckets by Region</div>
+                    <div class="card-subtitle">Stacked volume isolating tickets stuck ≥15 days past intake</div>
+                  </div>
+                  <span class="card-pill">Aging</span>
+                </div>
+                <div class="chart-box sm"><canvas id="ch-tkt-age"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card last-row">
+              <div class="table-toolbar">
+                <div>
+                  <div class="card-title">Regional Runway Days Monitor &amp; Capacity Allocation</div>
+                  <div class="card-sub">Formula: Runway Days = (Open Tickets ÷ (Weekly Output/Rep × Active Reps)) × 5 working days</div>
+                </div>
+                <span class="card-pill">5–12d Healthy</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Region</th><th>Active Reps</th><th>Open Tickets</th><th>Output / Rep / Wk</th><th>Weekly Burn</th><th>Runway Days</th><th>Status</th></tr></thead>
+                  <tbody id="tktTableBody"></tbody>
+                </table>
+              </div>
+              <div class="runway-grid" id="runwayGauges"></div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               TAB 9: CORRELATION & REGRESSION LAB (LIVE OLS MATH!)
+               =============================================================== -->
+          <section id="tab-stats" class="tab-pane">
+            <div class="card" style="margin-bottom:12px;">
+              <div class="table-toolbar" style="margin-bottom:8px;">
+                <div>
+                  <div class="card-title">Interactive OLS Regression &amp; Correlation Explorer</div>
+                  <div class="card-sub">Live least-squares regression computed in-browser on the active filtered CRM cohort (zero hardcoded stats)</div>
+                </div>
+                <div class="toolbar-actions">
+                  <div class="slicer-group">
+                    <label class="slicer-label" for="reg-x">X Variable</label>
+                    <select class="slicer-select" id="reg-x" style="min-width:210px;max-width:240px;white-space:nowrap;">
+                      <option value="acctScore">Account Score (0–100)</option>
+                      <option value="oppScore">Opp Score (0–100)</option>
+                      <option value="hygiene">Hygiene Completeness (%)</option>
+                      <option value="tat">Research TAT (Days)</option>
+                      <option value="products">Active Product Count</option>
+                    </select>
+                  </div>
+                  <div class="slicer-group">
+                    <label class="slicer-label" for="reg-y">Y Variable</label>
+                    <select class="slicer-select" id="reg-y" style="min-width:205px;max-width:240px;white-space:nowrap;">
+                      <option value="winProb">Win Probability (%)</option>
+                      <option value="acv">Deal ACV ($K)</option>
+                      <option value="dwell">Stage Dwell (Days)</option>
+                      <option value="oppScore">Opp Score (0–100)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="eq-banner">
+                <span id="regEquation">ŷ = 0.00x + 0.00</span>
+                <span id="regSummaryBadge">Pearson r = 0.00 · R² = 0.00</span>
+              </div>
+
+              <div class="stat-strip" style="margin-bottom:0;">
+                <div class="stat-box"><div class="stat-label">Pearson r</div><div class="stat-val" id="st-r">—</div><div class="stat-sub" id="st-r-desc">Linear strength</div></div>
+                <div class="stat-box"><div class="stat-label">R-Squared (R²)</div><div class="stat-val" id="st-r2">—</div><div class="stat-sub">Variance explained</div></div>
+                <div class="stat-box"><div class="stat-label">Slope (β₁)</div><div class="stat-val" id="st-b1">—</div><div class="stat-sub">Change in Y per 1 X</div></div>
+                <div class="stat-box"><div class="stat-label">Intercept (β₀)</div><div class="stat-val" id="st-b0">—</div><div class="stat-sub">Predicted Y at X = 0</div></div>
+                <div class="stat-box"><div class="stat-label">t-Statistic / p</div><div class="stat-val" id="st-p">—</div><div class="stat-sub" id="st-t">Significance</div></div>
+                <div class="stat-box"><div class="stat-label">Sample Size / RSE</div><div class="stat-val" id="st-n">—</div><div class="stat-sub" id="st-rse">Std error of fit</div></div>
+              </div>
+            </div>
+
+            <div class="charts-grid cg-split">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title" id="scatterTitle">Scatter Plot with Fitted OLS Trendline</div>
+                    <div class="card-subtitle">Each point = 1 researched opportunity (color-coded by ICP tier) · dashed teal = 95% confidence band</div>
+                  </div>
+                  <span class="card-pill">Live Fit</span>
+                </div>
+                <div class="chart-box md"><canvas id="ch-reg-scatter"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">6×6 Pearson Correlation Matrix (r)</div>
+                    <div class="card-subtitle">Teal = positive driver · Rose = inverse drag · computed live on slice</div>
+                  </div>
+                  <span class="card-pill">r ∈ [−1, +1]</span>
+                </div>
+                <div id="corrMatrix" style="overflow-x:auto;flex:1 0 auto;"></div>
+              </div>
+            </div>
+
+            <div class="charts-grid cg-2 last-row">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title" id="betaTitle">Predictor Correlation (r) vs. Win Probability</div>
+                    <div class="card-subtitle">Relative strength &amp; direction across key Salesforce predictors for active Y</div>
+                  </div>
+                  <span class="card-pill">Multi-Factor</span>
+                </div>
+                <div class="chart-box sm"><canvas id="ch-reg-beta"></canvas></div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">Model Residual Diagnostics (Actual − Predicted)</div>
+                    <div class="card-subtitle">Centered residuals around zero confirm clean linear specification</div>
+                  </div>
+                  <span class="card-pill">Fit Quality</span>
+                </div>
+                <div class="chart-box sm"><canvas id="ch-reg-resid"></canvas></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               TAB 10: GLOSSARY, FORMULAS & SALESFORCE LINEAGE
+               =============================================================== -->
+          <section id="tab-glossary" class="tab-pane">
+            <div class="glossary-hero">
+              <div>
+                <h2>Metric Glossary, Formulas &amp; Salesforce Data Lineage</h2>
+                <p>Complete reference dictionary covering CRM hygiene, scoring, FY2026 tracking, ticket runway, and OLS statistical modeling formulas.</p>
+              </div>
+              <input type="search" class="search-input" id="glossarySearch" placeholder="Search metric, formula, object..." style="min-width:265px;">
+            </div>
+
+            <div class="glossary-grid" id="glossaryGrid">
+              <div class="card glossary-card"><span class="glossary-tag">Hygiene</span><h3>CRM Hygiene Completeness %</h3><p>Share of mandatory fields populated across Opportunity (8), Account (6), and PSD (6) records within the selected cohort.</p><div class="glossary-formula">Populated_Mandatory_Fields ÷ Total_Mandatory_Fields × 100</div></div>
+              <div class="card glossary-card"><span class="glossary-tag">Hygiene</span><h3>Dirty Record ACV Exposure</h3><p>Total open pipeline ACV attached to records missing ≥2 mandatory CRM fields, prioritizing enrichment by revenue impact.</p><div class="glossary-formula">SUM(ACV) WHERE missing_field_count ≥ 2</div></div>
+              <div class="card glossary-card"><span class="glossary-tag">Scoring</span><h3>Account Score (0–100)</h3><p>Firmographic ICP fit score combining annual revenue, headcount band, industry match, and multi-product expansion potential.</p><div class="glossary-formula">0.35·Rev + 0.25·ICP_Industry + 0.20·Size + 0.20·Signals</div></div>
+              <div class="card glossary-card"><span class="glossary-tag">Scoring</span><h3>Opportunity Score (0–100)</h3><p>Deal-level conversion propensity score based on buyer engagement, stage progression speed, contact roles, and research readiness.</p><div class="glossary-formula">0.35·Engagement + 0.25·Velocity + 0.20·Champion + 0.20·PSD</div></div>
+              <div class="card glossary-card"><span class="glossary-tag">Leakage</span><h3>Unpicked Opportunity Rule</h3><p>Open opportunity where pre-sales/research ticket status is Completed yet no AE activity or stage change occurred for ≥14 days.</p><div class="glossary-formula">psd_status = 'Done' AND days_since_activity ≥ 14</div></div>
+              <div class="card glossary-card"><span class="glossary-tag">Leakage</span><h3>Golden Zone Quadrant</h3><p>Highest-priority unpicked segment where both Account Score ≥75 and Opportunity Score ≥75 — immediate AE rescue target.</p><div class="glossary-formula">acct_score ≥ 75 AND opp_score ≥ 75 AND idle_days ≥ 14</div></div>
+              <div class="card glossary-card"><span class="glossary-tag">Post-Mortem</span><h3>High-Score Loss / Unqualified</h3><p>Deals marked Closed-Lost or Closed-Unqualified despite strong fit (Account Score ≥75 or Opp Score ≥75), flagged for root-cause review.</p><div class="glossary-formula">Stage IN {Lost, Unqual.} AND (acct_score ≥ 75 OR opp_score ≥ 75)</div></div>
+              <div class="card glossary-card"><span class="glossary-tag">Post-Mortem</span><h3>Win-Back Eligibility Flag</h3><p>High-score closed-lost opportunities closed &gt;90 days ago with non-terminal reasons (Timing, No Decision, Budget).</p><div class="glossary-formula">days_closed &gt; 90 AND reason IN {Timing, No Decision, Budget}</div></div>
+              <div class="card glossary-card"><span class="glossary-tag">Portfolio</span><h3>ICP Tier Classification</h3><p>Four-tier targeting rubric prioritizing high-margin strategic accounts for dedicated pre-sales research and executive alignment.</p><div class="glossary-formula">T1 ≥85 | T2 70–84 | T3 50–69 | T4 &lt;50</div></div>
+              <div class="card glossary-card"><span class="glossary-tag">Forecasting</span><h3>Past-Due / Slipped Close Date</h3><p>Open FY2026 opportunity whose expected Close Date has already passed, requiring immediate forecast date hygiene update.</p><div class="glossary-formula">is_closed = FALSE AND close_date &lt; CURRENT_DATE</div></div>
+              <div class="card glossary-card"><span class="glossary-tag">Accountability</span><h3>Quota Coverage Ratio (×)</h3><p>Measures how much active open pipeline supports remaining FY2026 quota target. Enterprise healthy benchmark is ≥3.0×.</p><div class="glossary-formula">FY2026_Open_Pipeline_ACV ÷ Remaining_Quota_Target</div></div>
+              <div class="card glossary-card"><span class="glossary-tag">Expansion</span><h3>Multi-Product Adoption %</h3><p>Percentage of active customer accounts licensed on ≥2 B2B SaaS products within a given sub-region.</p><div class="glossary-formula">COUNT(accts WITH sku_count ≥ 2) ÷ Active_Accts × 100</div></div>
+              <div class="card glossary-card"><span class="glossary-tag">Expansion</span><h3>Cross-Sell Whitespace ARR</h3><p>Estimated expansion revenue from high-fit accounts using a core SKU with zero open opps for paired target SKUs.</p><div class="glossary-formula">Whitespace_Accts × Avg_Target_SKU_ACV × 0.30_Conv</div></div>
+              <div class="card glossary-card"><span class="glossary-tag">Operations</span><h3>Tickets / Rep / Week</h3><p>Normalized weekly completion pace per active pre-sales or intelligence researcher supporting a given sales region.</p><div class="glossary-formula">Weekly_Completed_Tickets ÷ Active_PreSales_Reps</div></div>
+              <div class="card glossary-card"><span class="glossary-tag">Operations</span><h3>Ticket Runway Days</h3><p>Estimated working days needed to clear open ticket backlog at the current regional weekly burn rate (5–12d = healthy).</p><div class="glossary-formula">(Open_Tickets ÷ (Tickets_Rep_Wk × Active_Reps)) × 5</div></div>
+              <div class="card glossary-card"><span class="glossary-tag indigo">Statistics</span><h3>Pearson Correlation (r)</h3><p>Measures strength and direction of linear relationship between two continuous CRM variables across [−1, +1].</p><div class="glossary-formula">Σ(xᵢ−x̄)(yᵢ−ȳ) ÷ √[Σ(xᵢ−x̄)² · Σ(yᵢ−ȳ)²]</div></div>
+              <div class="card glossary-card"><span class="glossary-tag indigo">Statistics</span><h3>Coefficient of Determination (R²)</h3><p>Fraction of total variance in target variable Y explained by linear predictor X in the fitted OLS regression model.</p><div class="glossary-formula">R² = r² = 1 − (SS_res ÷ SS_tot)</div></div>
+              <div class="card glossary-card"><span class="glossary-tag indigo">Statistics</span><h3>OLS Slope (β₁) &amp; Intercept (β₀)</h3><p>Estimated unit change in Y per 1-unit rise in X (β₁) and predicted baseline value at X = 0 (β₀).</p><div class="glossary-formula">β₁ = Cov(x,y)/Var(x) | β₀ = ȳ − β₁x̄</div></div>
+              <div class="card glossary-card"><span class="glossary-tag indigo">Statistics</span><h3>Standardized Beta (β*)</h3><p>Dimensionless regression weight showing SD change in Win Probability per 1-SD increase in each predictor, enabling apples-to-apples ranking.</p><div class="glossary-formula">β* = β₁ × (SD_x ÷ SD_y)</div></div>
+              <div class="card glossary-card"><span class="glossary-tag indigo">Statistics</span><h3>t-Statistic &amp; p-Value</h3><p>Tests null hypothesis H₀: β₁ = 0. Higher |t| and lower p (&lt;0.05) confirm a statistically significant commercial driver.</p><div class="glossary-formula">t = r · √(n − 2) ÷ √(1 − r²)</div></div>
+              <div class="card glossary-card"><span class="glossary-tag indigo">Statistics</span><h3>Residual Std Error (RSE)</h3><p>Typical prediction miss in the units of Y, quantifying how tightly actual deals cluster around the fitted regression line.</p><div class="glossary-formula">RSE = √[Σ(yᵢ − ŷᵢ)² ÷ (n − 2)]</div></div>
+            </div>
+
+            <div class="charts-grid cg-2 last-row">
+              <div class="card">
+                <div class="card-header">
+                  <div><div class="card-title">Governance Threshold Matrix</div><div class="card-subtitle">Status color rules enforced uniformly across all 10 tabs</div></div>
+                  <span class="card-pill">Rules</span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Metric</th><th>Healthy</th><th>Monitor</th><th>Critical</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>Hygiene Completeness</strong></td><td><span class="badge b-good">≥90%</span></td><td><span class="badge b-warn">80–89%</span></td><td><span class="badge b-bad">&lt;80%</span></td></tr>
+                      <tr><td><strong>Unpicked Idle Days</strong></td><td><span class="badge b-good">≤5d</span></td><td><span class="badge b-warn">6–13d</span></td><td><span class="badge b-bad">≥14d</span></td></tr>
+                      <tr><td><strong>Quota Coverage Ratio</strong></td><td><span class="badge b-good">≥3.0×</span></td><td><span class="badge b-warn">2.5–2.9×</span></td><td><span class="badge b-bad">&lt;2.5×</span></td></tr>
+                      <tr><td><strong>Ticket Runway Days</strong></td><td><span class="badge b-good">5–12d</span></td><td><span class="badge b-warn">&lt;5d Starved</span></td><td><span class="badge b-bad">&gt;12d Backlog</span></td></tr>
+                      <tr><td><strong>Correlation |r| Strength</strong></td><td><span class="badge b-teal">≥0.60 Strong</span></td><td><span class="badge b-indigo">0.35–0.59 Mod</span></td><td><span class="badge b-warn">&lt;0.35 Weak</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div><div class="card-title">Salesforce CRM Object Lineage (1.6M+ Records)</div><div class="card-subtitle">Aligned identically with the portfolio PostgreSQL CRM suite</div></div>
+                  <span class="card-pill">Source Model</span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Salesforce Object</th><th>Rows</th><th>Reports Powered</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>sf_presales_data</code></td><td class="td-num">180,000</td><td class="td-muted">Hygiene, Unpicked, Runway Days</td></tr>
+                      <tr><td><code>sf_account</code></td><td class="td-num">156,034</td><td class="td-muted">Hygiene, ICP, Account Score, Product</td></tr>
+                      <tr><td><code>sf_opportunity</code></td><td class="td-num">345,005</td><td class="td-muted">FY26 Tracker, Lost/Unqual., Regression</td></tr>
+                      <tr><td><code>sf_user</code></td><td class="td-num">3,782</td><td class="td-muted">SVP → Team → Rep Rollup</td></tr>
+                      <tr><td><code>sf_opportunity_field_history</code></td><td class="td-num">608,997</td><td class="td-muted">Idle Days, Stage Dwell, Slipped Dates</td></tr>
+                      <tr><td><code>sf_contact</code></td><td class="td-num">312,450</td><td class="td-muted">Contact Role Hygiene, Buying Comm.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DETERMINISTIC SEEDED GENERATOR & MASTER HIERARCHY (Zero Math.random)
+    // =========================================================================
+    function mulberry32(a) {
+      return function() {
+        let t = a += 0x6D2B79F5;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    const rng = mulberry32(20261220);
+
+    const STAGES = ['Discovery', 'Qualification', 'Solution Fit', 'Value Proof', 'Negotiation'];
+    const ICP_TIERS = ['Tier 1 Strategic', 'Tier 2 Enterprise', 'Tier 3 Mid-Market', 'Tier 4 Non-ICP'];
+    const QUARTERS = ['Q1', 'Q2', 'Q3', 'Q4'];
+    const MONTHS_12 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const PRODUCTS = ['Core Platform', 'Analytics Suite', 'API Connect', 'Security Shield', 'Automation Hub', 'Mobile SDK'];
+    const SUB_REGIONS = [
+      { name: 'US-East',          region: 'North America' },
+      { name: 'US-West',          region: 'North America' },
+      { name: 'Canada',           region: 'North America' },
+      { name: 'UK & Ire',         region: 'EMEA' },
+      { name: 'DACH',             region: 'EMEA' },
+      { name: 'France & Benelux', region: 'EMEA' },
+      { name: 'ANZ',              region: 'APAC' },
+      { name: 'SEA',              region: 'APAC' }
+    ];
+
+    const TEAMS = [
+      { name: 'NA Enterprise',   svp: 'Claire Bennett',  region: 'North America', reps: ['David Chen', 'Olivia Harper'] },
+      { name: 'NA Mid-Market',   svp: 'Claire Bennett',  region: 'North America', reps: ['Marcus Thorne', 'Hannah Brooks'] },
+      { name: 'NA Growth',       svp: 'Claire Bennett',  region: 'North America', reps: ['James Wilson'] },
+      { name: 'EMEA Strategic',  svp: 'Henrik Lindholm', region: 'EMEA',          reps: ['Sarah Jenkins', 'Martin Novak'] },
+      { name: 'EMEA Central',    svp: 'Henrik Lindholm', region: 'EMEA',          reps: ['Elena Rostova'] },
+      { name: 'EMEA Commercial', svp: 'Henrik Lindholm', region: 'EMEA',          reps: ['Lucas Meyer'] },
+      { name: 'APAC Enterprise', svp: 'Rohan Kulkarni',  region: 'APAC',          reps: ['Priya Sharma', 'Kenji Sato'] },
+      { name: 'APAC Scale',      svp: 'Rohan Kulkarni',  region: 'APAC',          reps: ['Omar Farooq'] }
+    ];
+
+    const REPS_MASTER = [
+      { name:'David Chen',    svp:'Claire Bennett',  team:'NA Enterprise',   region:'North America', quota:4.2, pipe:15.1, opps:64, slipped:6, stageMix:[1.8,2.7,3.9,3.2,3.5] },
+      { name:'Olivia Harper', svp:'Claire Bennett',  team:'NA Enterprise',   region:'North America', quota:3.8, pipe:12.4, opps:52, slipped:4, stageMix:[1.4,2.3,3.1,2.8,2.8] },
+      { name:'Marcus Thorne', svp:'Claire Bennett',  team:'NA Mid-Market',   region:'North America', quota:2.6, pipe:8.9,  opps:71, slipped:7, stageMix:[1.5,1.9,2.3,1.7,1.5] },
+      { name:'Hannah Brooks', svp:'Claire Bennett',  team:'NA Mid-Market',   region:'North America', quota:2.4, pipe:7.6,  opps:62, slipped:4, stageMix:[1.2,1.6,1.9,1.5,1.4] },
+      { name:'James Wilson',  svp:'Claire Bennett',  team:'NA Growth',       region:'North America', quota:1.9, pipe:5.1,  opps:83, slipped:8, stageMix:[1.1,1.3,1.2,0.8,0.7] },
+      { name:'Sarah Jenkins', svp:'Henrik Lindholm', team:'EMEA Strategic',  region:'EMEA',          quota:3.6, pipe:13.2, opps:58, slipped:5, stageMix:[1.6,2.5,3.4,2.9,2.8] },
+      { name:'Martin Novak',  svp:'Henrik Lindholm', team:'EMEA Strategic',  region:'EMEA',          quota:3.1, pipe:9.8,  opps:49, slipped:5, stageMix:[1.3,2.0,2.5,2.1,1.9] },
+      { name:'Elena Rostova', svp:'Henrik Lindholm', team:'EMEA Central',    region:'EMEA',          quota:2.5, pipe:7.2,  opps:66, slipped:6, stageMix:[1.2,1.6,1.8,1.4,1.2] },
+      { name:'Lucas Meyer',   svp:'Henrik Lindholm', team:'EMEA Commercial', region:'EMEA',          quota:2.0, pipe:4.9,  opps:74, slipped:7, stageMix:[1.0,1.2,1.2,0.8,0.7] },
+      { name:'Priya Sharma',  svp:'Rohan Kulkarni',  team:'APAC Enterprise', region:'APAC',          quota:2.8, pipe:9.4,  opps:46, slipped:2, stageMix:[1.2,1.8,2.4,2.1,1.9] },
+      { name:'Kenji Sato',    svp:'Rohan Kulkarni',  team:'APAC Enterprise', region:'APAC',          quota:2.5, pipe:7.1,  opps:41, slipped:2, stageMix:[1.0,1.4,1.8,1.5,1.4] },
+      { name:'Omar Farooq',   svp:'Rohan Kulkarni',  team:'APAC Scale',      region:'APAC',          quota:1.8, pipe:4.5,  opps:53, slipped:2, stageMix:[0.9,1.1,1.1,0.8,0.6] }
+    ];
+
+    // Normalized to ~38.6M global FY2026 baseline scale via factor 0.367 for clean demo numbers
+    const PIPE_SCALE = 0.367;
+
+    const BRANDS = ['Nike Global','Adidas AG','Microsoft','Walmart','Apple Retail','Spotify','Siemens','Bosch','Sony Group','Target Corp','Shopify','Zalando','IKEA Systems','Atlassian','Canva','Grab Holdings','Stripe','ASOS','Fast Retailing','Gap Inc.','Adobe Partner','Salesforce Lab','Logitech','Philips','DHL Supply','KPMG Digital','Deloitte Cloud','Samsung B2B','Maersk Tech','Oracle Retail','HP Enterprise','Lenovo Pro'];
+
+    // Build 18 Hygiene Dirty Records
+    const HYGIENE_RECORDS = [
+      { obj:'Opportunity', id:'OPP-88412 · Nike Global',     team:'NA Enterprise',   region:'North America', svp:'Claire Bennett',  owner:'David Chen',    missing:'Next Step, Primary Contact Role', acv:340000, sev:'Critical' },
+      { obj:'Opportunity', id:'OPP-88309 · Siemens',         team:'EMEA Strategic',  region:'EMEA',          svp:'Henrik Lindholm', owner:'Sarah Jenkins', missing:'Competitor, Next Step, Close Date', acv:295000, sev:'Critical' },
+      { obj:'Account',     id:'ACC-15204 · Bosch',           team:'EMEA Central',    region:'EMEA',          svp:'Henrik Lindholm', owner:'Elena Rostova', missing:'Annual Revenue, ICP Tier',         acv:240000, sev:'Critical' },
+      { obj:'PSD',         id:'PSD-44291 · Microsoft',       team:'NA Enterprise',   region:'North America', svp:'Claire Bennett',  owner:'Olivia Harper', missing:'Linked Opp ID, SLA Due Date',      acv:220000, sev:'High' },
+      { obj:'Opportunity', id:'OPP-88118 · Walmart',         team:'NA Mid-Market',   region:'North America', svp:'Claire Bennett',  owner:'Marcus Thorne', missing:'Amount, Lead Source',              acv:185000, sev:'High' },
+      { obj:'Account',     id:'ACC-15098 · Sony Group',      team:'APAC Enterprise', region:'APAC',          svp:'Rohan Kulkarni',  owner:'Priya Sharma',  missing:'Employee Band, Parent Account',    acv:172000, sev:'High' },
+      { obj:'PSD',         id:'PSD-44102 · Adidas AG',       team:'EMEA Strategic',  region:'EMEA',          svp:'Henrik Lindholm', owner:'Martin Novak',  missing:'Complexity Tier, Assigned SE',     acv:164000, sev:'High' },
+      { obj:'Opportunity', id:'OPP-87904 · Spotify',         team:'EMEA Strategic',  region:'EMEA',          svp:'Henrik Lindholm', owner:'Sarah Jenkins', missing:'Primary Contact Role',             acv:148000, sev:'Medium' },
+      { obj:'Account',     id:'ACC-14922 · Canva',           team:'APAC Enterprise', region:'APAC',          svp:'Rohan Kulkarni',  owner:'Kenji Sato',    missing:'Annual Revenue',                   acv:134000, sev:'Medium' },
+      { obj:'PSD',         id:'PSD-43988 · Target Corp',     team:'NA Mid-Market',   region:'North America', svp:'Claire Bennett',  owner:'Hannah Brooks', missing:'Account Score, PoC Scope',         acv:122000, sev:'Medium' },
+      { obj:'Opportunity', id:'OPP-87745 · Grab Holdings',   team:'APAC Scale',      region:'APAC',          svp:'Rohan Kulkarni',  owner:'Omar Farooq',   missing:'Next Step, Competitor',            acv:108000, sev:'High' },
+      { obj:'Opportunity', id:'OPP-87612 · Zalando',         team:'EMEA Commercial', region:'EMEA',          svp:'Henrik Lindholm', owner:'Lucas Meyer',   missing:'Loss Reason (Stage Audit), Owner', acv:96000,  sev:'High' },
+      { obj:'Account',     id:'ACC-14611 · ASOS',            team:'EMEA Commercial', region:'EMEA',          svp:'Henrik Lindholm', owner:'Lucas Meyer',   missing:'Sub-Region, Industry',             acv:84000,  sev:'Medium' },
+      { obj:'PSD',         id:'PSD-43721 · Shopify',         team:'NA Growth',       region:'North America', svp:'Claire Bennett',  owner:'James Wilson',  missing:'Linked Opp ID',                    acv:72000,  sev:'Medium' },
+      { obj:'Opportunity', id:'OPP-87490 · IKEA Systems',    team:'EMEA Central',    region:'EMEA',          svp:'Henrik Lindholm', owner:'Elena Rostova', missing:'Lead Source, Primary Contact',     acv:68000,  sev:'Medium' },
+      { obj:'Account',     id:'ACC-14490 · Gap Inc.',        team:'NA Growth',       region:'North America', svp:'Claire Bennett',  owner:'James Wilson',  missing:'Domain, Employee Band',            acv:54000,  sev:'Low' }
+    ];
+
+    // Build 24 Unpicked Researched Opportunities (deterministic quadrant mix)
+    const UNPICKED_OPPS = Array.from({ length: 24 }, (_, i) => {
+      const repObj = REPS_MASTER[i % REPS_MASTER.length];
+      const brand = BRANDS[i % BRANDS.length];
+      const acctScore = i < 8 ? 78 + (i % 20) : (i < 13 ? 76 + (i % 18) : (i < 19 ? 44 + (i % 26) : 38 + (i % 28)));
+      const oppScore  = i < 8 ? 77 + ((i * 3) % 21) : (i < 13 ? 42 + ((i * 5) % 26) : (i < 19 ? 76 + ((i * 3) % 19) : 35 + ((i * 7) % 30)));
+      const quad = (acctScore >= 75 && oppScore >= 75) ? 'Golden Zone'
+                 : (acctScore >= 75) ? 'High Acct / Low Opp'
+                 : (oppScore >= 75) ? 'Low Acct / High Opp' : 'Low / Low';
+      const icp = acctScore >= 85 ? 'Tier 1 Strategic' : (acctScore >= 70 ? 'Tier 2 Enterprise' : (acctScore >= 50 ? 'Tier 3 Mid-Market' : 'Tier 4 Non-ICP'));
+      const acv = Math.round((quad === 'Golden Zone' ? 160 + (i % 5) * 48 : 42 + (i % 6) * 28) * 1000);
+      const idle = 15 + ((i * 7) % 39);
+      const qtr = QUARTERS[i % 4];
+      return {
+        acct: brand,
+        deal: `${brand} · ${PRODUCTS[i % PRODUCTS.length]}`,
+        svp: repObj.svp, team: repObj.team, region: repObj.region, rep: repObj.name,
+        stage: STAGES[(i % 3) + 1],
+        icp, qtr, acctScore, oppScore, idle, acv, quad
+      };
+    });
+
+    // Build 18 High-Score Closed-Lost / Closed-Unqualified Opportunities (Pareto weighted + all 5 stages)
+    const LOSS_REASONS = ['No Decision / Stalled', 'Price / Budget Cut', 'Competitor Selected', 'Bad Research Handover', 'Missing Champion', 'Timing / Freeze'];
+    const LOSS_REASON_SEQ = [0,0,0,0,0,0, 1,1,1,1, 2,2,2, 3,3, 4,4, 5];
+    const LOSS_STAGE_SEQ  = [0,1,2,3,4, 2,1,2,3,4, 1,2,3, 0,1, 2,3,4];
+    const LOST_OPPS = Array.from({ length: 18 }, (_, i) => {
+      const repObj = REPS_MASTER[(i + 2) % REPS_MASTER.length];
+      const brand = BRANDS[(i + 7) % BRANDS.length];
+      const outcome = i % 3 === 0 ? 'Closed Unqualified' : 'Closed Lost';
+      const acctScore = i % 2 === 0 ? 78 + (i % 19) : 64 + (i % 12);
+      const oppScore = i % 2 === 1 ? 76 + (i % 20) : 62 + (i % 14);
+      const reason = LOSS_REASONS[LOSS_REASON_SEQ[i]];
+      const stage = STAGES[LOSS_STAGE_SEQ[i]];
+      const daysAgo = 30 + i * 11;
+      const winBack = daysAgo >= 90 && ['No Decision / Stalled', 'Price / Budget Cut', 'Timing / Freeze'].includes(reason);
+      const acv = Math.round((85 + (i % 6) * 44) * 1000);
+      const icp = acctScore >= 85 ? 'Tier 1 Strategic' : (acctScore >= 70 ? 'Tier 2 Enterprise' : 'Tier 3 Mid-Market');
+      return {
+        acct: brand, deal: `${brand} · ${PRODUCTS[(i + 2) % PRODUCTS.length]}`,
+        svp: repObj.svp, team: repObj.team, region: repObj.region, rep: repObj.name,
+        icp, qtr: QUARTERS[i % 4], outcome, stage, reason, acctScore, oppScore, acv,
+        closedDate: `2026-${String(Math.max(1, 11 - Math.floor(daysAgo / 30))).padStart(2,'0')}-${String(10 + (i % 18)).padStart(2,'0')}`,
+        winBack
+      };
+    });
+
+    // Build 60 Realistic Correlated Deal Observations for Live OLS Regression Engine!
+    const REGRESSION_ROWS = Array.from({ length: 60 }, (_, i) => {
+      const repObj = REPS_MASTER[i % REPS_MASTER.length];
+      const acctScore = Math.round(35 + rng() * 62);
+      const hygiene = Math.round(Math.min(100, Math.max(52, 58 + acctScore * 0.36 + (rng() - 0.5) * 18)));
+      const tat = +(2.5 + rng() * 14.5).toFixed(1);
+      const products = Math.min(6, Math.max(1, Math.round(1 + (acctScore / 26) + (rng() - 0.5) * 1.4)));
+      const oppScore = Math.round(Math.min(98, Math.max(24, 18 + acctScore * 0.56 + hygiene * 0.24 - tat * 1.15 + (rng() - 0.5) * 16)));
+      const winProb = Math.round(Math.min(95, Math.max(8, 6 + acctScore * 0.42 + oppScore * 0.38 + hygiene * 0.14 - tat * 0.9 + (rng() - 0.5) * 12)));
+      const dwell = Math.round(Math.min(58, Math.max(8, 12 + tat * 1.9 + (100 - hygiene) * 0.35 + (rng() - 0.5) * 12)));
+      const acv = Math.round(Math.max(14, 18 + products * 26 + acctScore * 0.85 + (rng() - 0.5) * 38));
+      const icp = acctScore >= 85 ? 'Tier 1 Strategic' : (acctScore >= 70 ? 'Tier 2 Enterprise' : (acctScore >= 50 ? 'Tier 3 Mid-Market' : 'Tier 4 Non-ICP'));
+      return {
+        acct: BRANDS[i % BRANDS.length],
+        svp: repObj.svp, team: repObj.team, region: repObj.region,
+        icp, qtr: QUARTERS[i % 4],
+        acctScore, oppScore, hygiene, tat, products, winProb, dwell, acv
+      };
+    });
+
+    // Regional Pre-Sales Ticket Data
+    const TICKET_REGIONS = [
+      { region:'North America', svp:'Claire Bennett',  reps:16, open:188, rpw:14.8, age:[76,58,38,16] },
+      { region:'EMEA',          svp:'Henrik Lindholm', reps:9,  open:166, rpw:12.6, age:[48,54,46,18] },
+      { region:'APAC',          svp:'Rohan Kulkarni',  reps:7,  open:58,  rpw:15.2, age:[31,17,6,4] }
+    ];
+
+    // Sub-Region × Product Adoption Matrix (% active accounts)
+    const PROD_ADOPTION = [
+      [82, 58, 54, 49, 44, 38], // US-East
+      [79, 64, 61, 46, 51, 42], // US-West
+      [72, 48, 43, 39, 34, 29], // Canada
+      [76, 53, 47, 41, 38, 33], // UK & Ire
+      [71, 46, 42, 31, 29, 24], // DACH
+      [68, 41, 38, 35, 32, 27], // France & Benelux
+      [74, 52, 44, 38, 35, 31], // ANZ
+      [69, 44, 41, 28, 26, 22]  // SEA
+    ];
+
+    const HYGIENE_HEATMAP = {
+      Opportunity: [ ['Next Step', 24], ['Primary Contact', 21], ['Competitor', 18], ['Lead Source', 12], ['Close Date', 6], ['Amount / ACV', 5] ],
+      Account:     [ ['Annual Revenue', 22], ['Parent Account', 19], ['Employee Band', 16], ['ICP Tier', 11], ['Industry', 8], ['Sub-Region', 5] ],
+      PSD:         [ ['SLA Due Date', 20], ['Linked Opp ID', 17], ['Account Score', 14], ['PoC Scope', 13], ['Complexity', 9], ['Assigned SE', 6] ]
+    };
+
+    // =========================================================================
+    // 2. CHART.JS DEFAULTS, PLUGINS & HELPERS
+    // =========================================================================
+    Chart.register(ChartDataLabels);
+    Chart.defaults.font.family = "'Inter', -apple-system, BlinkMacSystemFont, sans-serif";
+    Chart.defaults.color = '#64748B';
+    Chart.defaults.borderColor = '#E2E8F0';
+    Chart.defaults.plugins.datalabels.display = false;
+
+    const COLORS = {
+      teal: '#0F766E', tealLight: '#14B8A6', indigo: '#4338CA',
+      emerald: '#059669', amber: '#D97706', rose: '#E11D48',
+      sky: '#0284C7', slate: '#1E293B', muted: '#94A3B8'
+    };
+
+    const TIP = {
+      backgroundColor: '#0F172A', titleColor: '#F8FAFC', bodyColor: '#E2E8F0',
+      borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1, padding: 10, cornerRadius: 8
+    };
+
+    const charts = {};
+    function upsertChart(id, cfg) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (charts[id]) charts[id].destroy();
+      charts[id] = new Chart(el.getContext('2d'), cfg);
+    }
+
+    function niceMax(val, mult = 1.22) {
+      const target = Math.max(val * mult, 1);
+      const exp = Math.pow(10, Math.floor(Math.log10(target)));
+      const f = target / exp;
+      const nice = f <= 1 ? 1 : f <= 1.2 ? 1.2 : f <= 1.5 ? 1.5 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 3 ? 3 : f <= 4 ? 4 : f <= 5 ? 5 : f <= 6 ? 6 : f <= 8 ? 8 : 10;
+      return +(nice * exp).toPrecision(6);
+    }
+    const sum = a => a.reduce((s, v) => s + v, 0);
+    const mean = a => a.length ? sum(a) / a.length : 0;
+    const fmtM = v => '$' + v.toFixed(1) + 'M';
+    const fmtK = v => '$' + Math.round(v).toLocaleString('en-US');
+
+    // Exact Pearson r & OLS Regression Math
+    function pearsonR(xs, ys) {
+      const n = Math.min(xs.length, ys.length);
+      if (n < 3) return 0;
+      const mx = mean(xs), my = mean(ys);
+      let num = 0, dx = 0, dy = 0;
+      for (let i = 0; i < n; i++) {
+        const a = xs[i] - mx, b = ys[i] - my;
+        num += a * b; dx += a * a; dy += b * b;
+      }
+      return (dx && dy) ? num / Math.sqrt(dx * dy) : 0;
+    }
+
+    function olsRegression(xs, ys) {
+      const n = xs.length;
+      if (n < 3) return { n, r: 0, r2: 0, slope: 0, intercept: mean(ys), rse: 0, tStat: 0, pLabel: 'n.s.', resids: [] };
+      const mx = mean(xs), my = mean(ys);
+      let sxx = 0, sxy = 0;
+      for (let i = 0; i < n; i++) {
+        sxx += (xs[i] - mx) ** 2;
+        sxy += (xs[i] - mx) * (ys[i] - my);
+      }
+      const slope = sxx ? sxy / sxx : 0;
+      const intercept = my - slope * mx;
+      const r = pearsonR(xs, ys);
+      const r2 = r * r;
+      const resids = ys.map((y, i) => y - (slope * xs[i] + intercept));
+      const ssRes = sum(resids.map(e => e * e));
+      const rse = n > 2 ? Math.sqrt(ssRes / (n - 2)) : 0;
+      const tStat = Math.abs(r) >= 0.9999 ? 99 : Math.abs(r) * Math.sqrt(n - 2) / Math.sqrt(1 - r2);
+      const pLabel = tStat >= 3.46 ? '<0.001' : (tStat >= 2.66 ? '<0.01' : (tStat >= 2.00 ? '<0.05' : 'n.s.'));
+      return { n, r, r2, slope, intercept, rse, tStat, pLabel, resids, mx, sxx };
+    }
+
+    // Color scale for Heatmaps
+    function missingColor(pct) {
+      if (pct >= 20) return { bg: 'rgba(225,29,72,0.22)', fg: '#9F1239' };
+      if (pct >= 14) return { bg: 'rgba(217,119,6,0.20)', fg: '#92400E' };
+      if (pct >= 9)  return { bg: 'rgba(2,132,199,0.14)', fg: '#075985' };
+      return { bg: 'rgba(5,150,105,0.14)', fg: '#065F46' };
+    }
+    function adoptColor(pct) {
+      if (pct >= 70) return { bg: 'rgba(15,118,110,0.86)', fg: '#FFFFFF' };
+      if (pct >= 55) return { bg: 'rgba(15,118,110,0.58)', fg: '#FFFFFF' };
+      if (pct >= 42) return { bg: 'rgba(20,184,166,0.34)', fg: '#0F172A' };
+      if (pct >= 32) return { bg: 'rgba(20,184,166,0.18)', fg: '#0F172A' };
+      return { bg: 'rgba(226,232,240,0.65)', fg: '#475569' };
+    }
+    function corrColor(r) {
+      if (r >= 0.70) return { bg: 'rgba(15,118,110,0.88)', fg: '#FFFFFF' };
+      if (r >= 0.40) return { bg: 'rgba(15,118,110,0.48)', fg: '#0F172A' };
+      if (r >= 0.15) return { bg: 'rgba(20,184,166,0.22)', fg: '#0F172A' };
+      if (r > -0.15) return { bg: 'rgba(241,245,249,0.9)',  fg: '#475569' };
+      if (r > -0.40) return { bg: 'rgba(225,29,72,0.18)',   fg: '#881337' };
+      return { bg: 'rgba(225,29,72,0.55)', fg: '#FFFFFF' };
+    }
+
+    // =========================================================================
+    // 3. STATE & CASCADING SLICERS
+    // =========================================================================
+    const state = {
+      svp: 'all', region: 'all', team: 'all', icp: 'all', qtr: 'all',
+      activeTab: 'tab-exec',
+      hygObj: 'All', unpQuad: 'All', lostOut: 'All',
+      regX: 'acctScore', regY: 'winProb'
+    };
+
+    const TAB_TITLES = {
+      'tab-exec': 'Executive Summary',
+      'tab-hygiene': 'CRM Data Hygiene',
+      'tab-unpicked': 'Unpicked Researched Opps',
+      'tab-lost': 'High-Score Lost & Unqualified',
+      'tab-icp': 'FY2026 ICP & Stage Tracker',
+      'tab-rep': 'Rep & SVP Hierarchy Tracker',
+      'tab-product': 'Product & Sub-Region Trend',
+      'tab-tickets': 'Ticket Coverage & Runway Days',
+      'tab-stats': 'Correlation & Regression Lab',
+      'tab-glossary': 'Glossary, Formulas & Lineage'
+    };
+
+    function populateRegionDropdown() {
+      const sel = document.getElementById('s-region');
+      const eligible = [...new Set(TEAMS.filter(t => state.svp === 'all' || t.svp === state.svp).map(t => t.region))];
+      sel.innerHTML = '<option value="all">All Regions</option>' + eligible.map(r => `<option value="${r}">${r}</option>`).join('');
+      if (state.region !== 'all' && !eligible.includes(state.region)) state.region = 'all';
+      sel.value = state.region;
+    }
+
+    function populateTeamDropdown() {
+      const sel = document.getElementById('s-team');
+      const eligible = TEAMS.filter(t => (state.svp === 'all' || t.svp === state.svp) && (state.region === 'all' || t.region === state.region));
+      sel.innerHTML = '<option value="all">All Teams</option>' + eligible.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
+      if (!eligible.some(t => t.name === state.team)) state.team = 'all';
+      sel.value = state.team;
+    }
+
+    function matchRow(r) {
+      if (state.svp !== 'all' && r.svp && r.svp !== state.svp) return false;
+      if (state.region !== 'all' && r.region && r.region !== state.region) return false;
+      if (state.team !== 'all' && r.team && r.team !== state.team) return false;
+      if (state.icp !== 'all' && r.icp && r.icp !== state.icp) return false;
+      if (state.qtr !== 'all' && r.qtr && r.qtr !== state.qtr) return false;
+      return true;
+    }
+
+    function getScaleFactor() {
+      const repsF = REPS_MASTER.filter(r => (state.svp==='all'||r.svp===state.svp)&&(state.region==='all'||r.region===state.region)&&(state.team==='all'||r.team===state.team));
+      const repShare = sum(repsF.map(r => r.pipe)) / sum(REPS_MASTER.map(r => r.pipe));
+      const icpM = { all: 1, 'Tier 1 Strategic': 0.36, 'Tier 2 Enterprise': 0.31, 'Tier 3 Mid-Market': 0.22, 'Tier 4 Non-ICP': 0.11 }[state.icp];
+      const qtrM = { all: 1, Q1: 0.22, Q2: 0.25, Q3: 0.24, Q4: 0.29 }[state.qtr];
+      return { repShare, icpM, qtrM, total: repShare * icpM * qtrM, repsF };
+    }
+
+    // =========================================================================
+    // 4. MASTER RENDER PIPELINE
+    // =========================================================================
+    function renderAll() {
+      const sf = getScaleFactor();
+      const totalPipeM = Math.max(0.4, 38.6 * sf.total);
+      const totalOpps = Math.max(8, Math.round(642 * sf.total));
+
+      // Scope strip
+      const isGlobal = state.svp==='all' && state.region==='all' && state.team==='all' && state.icp==='all' && state.qtr==='all';
+      document.getElementById('scopeLabel').textContent = isGlobal ? 'Global CRM Scope:' : 'Filtered Scope:';
+      document.getElementById('scopeStats').textContent = `${totalOpps.toLocaleString()} FY2026 open opps · ${fmtM(totalPipeM)} pipeline · ${sf.repsF.length} active AEs`;
+      const chips = [
+        state.svp === 'all' ? 'All SVPs' : state.svp,
+        state.region === 'all' ? 'All Regions' : state.region,
+        state.team === 'all' ? 'All Teams' : state.team,
+        state.icp === 'all' ? 'All ICP Tiers' : state.icp,
+        state.qtr === 'all' ? 'FY2026 All' : `${state.qtr} 2026`
+      ];
+      document.getElementById('scopeChips').innerHTML = chips.map(c => `<span class="ctx-chip">${c}</span>`).join('');
+
+      renderExec(sf, totalPipeM);
+      renderHygiene(sf);
+      renderUnpicked(sf);
+      renderLost(sf);
+      renderICP(sf, totalPipeM, totalOpps);
+      renderRepTracker(sf);
+      renderProducts(sf);
+      renderTickets(sf);
+      renderRegression();
+    }
+
+    // TAB 1: EXECUTIVE SUMMARY
+    function renderExec(sf, totalPipeM) {
+      const hygBias = state.region === 'EMEA' ? -2.4 : (state.region === 'APAC' ? 1.8 : 0.6);
+      const hygScore = Math.min(96, Math.max(72, 84.2 + (state.region==='all' ? 0 : hygBias)));
+      const unpAcv = sum(UNPICKED_OPPS.filter(matchRow).map(r => r.acv)) / 1e6;
+      const lostAcv = sum(LOST_OPPS.filter(matchRow).map(r => r.acv)) / 1e6;
+      const prodAvg = state.icp === 'Tier 1 Strategic' ? 3.9 : (state.icp === 'Tier 4 Non-ICP' ? 1.6 : 2.8);
+      const tkRegs = TICKET_REGIONS.filter(t => (state.svp==='all'||t.svp===state.svp)&&(state.region==='all'||t.region===state.region));
+      const tkOpen = sum(tkRegs.map(t => t.open));
+      const tkBurn = sum(tkRegs.map(t => t.reps * t.rpw));
+      const runway = tkBurn ? (tkOpen / tkBurn) * 5 : 0;
+
+      document.getElementById('ek-hyg').textContent = hygScore.toFixed(1) + '%';
+      document.getElementById('ek-unp').textContent = fmtM(unpAcv);
+      document.getElementById('ek-lost').textContent = fmtM(lostAcv);
+      document.getElementById('ek-pipe').textContent = fmtM(totalPipeM);
+      document.getElementById('ek-pipe-sub').textContent = state.icp === 'all' ? 'Tier 1–2 share: 67.0%' : `Filtered: ${state.icp}`;
+      document.getElementById('ek-prod').textContent = prodAvg.toFixed(1);
+      document.getElementById('ek-run').textContent = runway.toFixed(1) + 'd';
+
+      const fVals = [
+        +(totalPipeM * 1.15).toFixed(1),
+        +(totalPipeM * 0.72).toFixed(1),
+        +(9.8 * sf.total).toFixed(1),
+        +(unpAcv).toFixed(1),
+        +(lostAcv).toFixed(1)
+      ];
+      upsertChart('ch-exec-funnel', {
+        type: 'bar',
+        data: {
+          labels: ['Research Done', 'Active Pipeline', 'Idle / Stuck ≥14d', 'Unpicked Researched', 'High-Score Lost'],
+          datasets: [{
+            label: 'ACV ($M)',
+            data: fVals,
+            backgroundColor: [COLORS.teal, COLORS.indigo, COLORS.sky, COLORS.amber, COLORS.rose],
+            borderRadius: 6, barPercentage: 0.56,
+            datalabels: { display: true, anchor: 'end', align: 'right', offset: 6, color: '#0F172A', font: { size: 11, weight: '700' }, formatter: v => '$' + v.toFixed(1) + 'M' }
+          }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: { duration: 240 },
+          plugins: { tooltip: TIP, legend: { display: false } },
+          scales: {
+            x: { beginAtZero: true, max: niceMax(Math.max(...fVals, 1), 1.24), grid: { color: '#F1F5F9' }, ticks: { maxTicksLimit: 6, callback: v => '$' + v + 'M' } },
+            y: { grid: { display: false }, ticks: { font: { weight: '600', size: 11.5 } } }
+          }
+        }
+      });
+    }
+
+    // TAB 2: CRM DATA HYGIENE
+    function renderHygiene(sf) {
+      const bias = state.region === 'EMEA' ? -2.6 : (state.region === 'APAC' ? 2.1 : 0);
+      document.getElementById('hk-opp').textContent = (86.4 + bias).toFixed(1) + '%';
+      document.getElementById('hk-acct').textContent = (81.8 + bias * 0.9).toFixed(1) + '%';
+      document.getElementById('hk-psd').textContent = (84.5 + bias * 0.7).toFixed(1) + '%';
+
+      const rows = HYGIENE_RECORDS.filter(r =>
+        (state.svp==='all'||r.svp===state.svp) &&
+        (state.region==='all'||r.region===state.region) &&
+        (state.team==='all'||r.team===state.team) &&
+        (state.hygObj==='All'||r.obj===state.hygObj)
+      );
+      const dirtyAcv = Math.max(0.2, 7.8 * sf.repShare * (state.hygObj==='All'?1:0.38));
+      document.getElementById('hk-acv').textContent = fmtM(dirtyAcv);
+
+      // Build Missing-Field Heatmap
+      const hmEl = document.getElementById('hygieneHeatmap');
+      const objs = ['Opportunity', 'Account', 'PSD'];
+      let html = '<table class="heatmap-table"><thead><tr><th>Object</th><th>Field #1 (Worst)</th><th>Field #2</th><th>Field #3</th><th>Field #4</th><th>Field #5</th><th>Field #6</th></tr></thead><tbody>';
+      objs.forEach(o => {
+        html += `<tr><td class="hm-row-label">${o}</td>`;
+        HYGIENE_HEATMAP[o].forEach(([fname, pct]) => {
+          const adj = Math.max(2, Math.round(pct - bias * 0.6));
+          const c = missingColor(adj);
+          html += `<td class="hm-cell" style="background:${c.bg};color:${c.fg};" title="${o}: ${fname} missing in ${adj}% of records"><div style="font-size:12px;">${adj}%</div><div style="font-size:9px;font-weight:600;opacity:0.9;">${fname}</div></td>`;
+        });
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+      hmEl.innerHTML = html;
+
+      // Team Completeness Chart
+      const tList = TEAMS.filter(t => (state.svp==='all'||t.svp===state.svp)&&(state.region==='all'||t.region===state.region)&&(state.team==='all'||t.name===state.team));
+      const tScores = tList.map((t, i) => [91, 86, 78, 88, 79, 74, 92, 85][TEAMS.indexOf(t)]);
+      upsertChart('ch-hyg-team', {
+        type: 'bar',
+        data: {
+          labels: tList.map(t => t.name),
+          datasets: [{
+            label: 'Completeness %', data: tScores,
+            backgroundColor: tScores.map(v => v >= 90 ? COLORS.emerald : (v >= 80 ? COLORS.tealLight : COLORS.rose)),
+            borderRadius: 5, barPercentage: 0.62,
+            datalabels: { display: true, anchor: 'end', align: 'right', offset: 5, color: '#0F172A', font: { size: 10.5, weight: '700' }, formatter: v => v + '%' }
+          }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: { duration: 240 },
+          plugins: { tooltip: TIP, legend: { display: false } },
+          scales: {
+            x: { min: 60, max: 108, grid: { color: '#F1F5F9' }, ticks: { stepSize: 10, callback: v => v <= 100 ? v + '%' : '' } },
+            y: { grid: { display: false }, ticks: { autoSkip: false, font: { size: 10.8, weight: '600' } } }
+          }
+        }
+      });
+
+      const tb = document.getElementById('hygTableBody');
+      if (!rows.length) {
+        tb.innerHTML = '<tr><td colspan="7" class="empty-state">No dirty records match your filters.</td></tr>';
+      } else {
+        tb.innerHTML = rows.slice(0, 10).map(r => {
+          const b = r.sev==='Critical'?'b-bad':(r.sev==='High'?'b-warn':'b-sky');
+          const ob = r.obj==='Opportunity'?'b-indigo':(r.obj==='Account'?'b-teal':'b-sky');
+          return `<tr>
+            <td><span class="badge ${ob}">${r.obj}</span></td>
+            <td><strong>${r.id}</strong></td>
+            <td class="td-muted">${r.team} · ${r.region==='North America'?'NA':r.region}</td>
+            <td>${r.owner}</td>
+            <td class="td-muted" style="white-space:normal;max-width:240px;">${r.missing}</td>
+            <td class="td-num">${fmtK(r.acv)}</td>
+            <td><span class="badge ${b}">${r.sev}</span></td>
+          </tr>`;
+        }).join('');
+      }
+    }
+
+    // TAB 3: UNPICKED RESEARCHED OPPS
+    function renderUnpicked(sf) {
+      const list = UNPICKED_OPPS.filter(matchRow);
+      const disp = list.filter(r => state.unpQuad === 'All' || r.quad === state.unpQuad);
+      const gold = list.filter(r => r.quad === 'Golden Zone');
+
+      document.getElementById('uk-cnt').textContent = list.length;
+      document.getElementById('uk-gold').textContent = gold.length;
+      document.getElementById('uk-acv').textContent = fmtM(sum(list.map(r => r.acv)) / 1e6);
+      document.getElementById('uk-gold-acv').textContent = `${fmtM(sum(gold.map(r => r.acv)) / 1e6)} in Golden Zone`;
+      document.getElementById('uk-days').textContent = (list.length ? mean(list.map(r => r.idle)) : 0).toFixed(1) + 'd';
+
+      // Quadrant Bubble Chart
+      const qColors = { 'Golden Zone': 'rgba(15,118,110,0.78)', 'High Acct / Low Opp': 'rgba(67,56,202,0.68)', 'Low Acct / High Opp': 'rgba(217,119,6,0.72)', 'Low / Low': 'rgba(148,163,184,0.68)' };
+      const groups = ['Golden Zone', 'High Acct / Low Opp', 'Low Acct / High Opp', 'Low / Low'];
+      upsertChart('ch-unp-quad', {
+        type: 'bubble',
+        data: {
+          datasets: groups.map(g => ({
+            label: g,
+            data: list.filter(r => r.quad === g).map(r => ({ x: r.acctScore, y: r.oppScore, r: Math.max(6, Math.min(18, r.acv / 22000)), acct: r.acct, acv: r.acv, idle: r.idle })),
+            backgroundColor: qColors[g],
+            borderColor: '#FFFFFF', borderWidth: 1.5
+          }))
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: { duration: 240 },
+          plugins: {
+            tooltip: { ...TIP, callbacks: { label: c => `${c.raw.acct}: Acct ${c.raw.x}, Opp ${c.raw.y}, ${fmtK(c.raw.acv)}, Idle ${c.raw.idle}d` } },
+            legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 8, font: { size: 10.8, weight: '600' } } }
+          },
+          scales: {
+            x: { min: 25, max: 105, title: { display: true, text: 'Account Score (≥75 = High Fit)', font: { size: 11, weight: '600' } }, grid: { color: c => c.tick.value === 75 ? '#0F766E' : '#F1F5F9', lineWidth: c => c.tick.value === 75 ? 1.6 : 1 } },
+            y: { min: 25, max: 105, title: { display: true, text: 'Opportunity Score (≥75 = High Intent)', font: { size: 11, weight: '600' } }, grid: { color: c => c.tick.value === 75 ? '#0F766E' : '#F1F5F9', lineWidth: c => c.tick.value === 75 ? 1.6 : 1 } }
+          }
+        }
+      });
+
+      const buckets = ['14–21d', '22–30d', '31–45d', '45+d'];
+      const bCnt = [
+        list.filter(r => r.idle <= 21).length,
+        list.filter(r => r.idle > 21 && r.idle <= 30).length,
+        list.filter(r => r.idle > 30 && r.idle <= 45).length,
+        list.filter(r => r.idle > 45).length
+      ];
+      upsertChart('ch-unp-age', {
+        type: 'bar',
+        data: {
+          labels: buckets,
+          datasets: [{
+            label: 'Unpicked Opps', data: bCnt,
+            backgroundColor: [COLORS.sky, COLORS.amber, '#EA580C', COLORS.rose],
+            borderRadius: 6, barPercentage: 0.56,
+            datalabels: { display: true, anchor: 'end', align: 'top', offset: 3, color: '#0F172A', font: { size: 11, weight: '700' } }
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: { duration: 240 },
+          plugins: { tooltip: TIP, legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { weight: '600' } } },
+            y: { beginAtZero: true, max: niceMax(Math.max(...bCnt, 4), 1.25), grid: { color: '#F1F5F9' }, ticks: { precision: 0 } }
+          }
+        }
+      });
+
+      const tb = document.getElementById('unpTableBody');
+      if (!disp.length) {
+        tb.innerHTML = '<tr><td colspan="9" class="empty-state">No unpicked deals match your active filters.</td></tr>';
+      } else {
+        tb.innerHTML = disp.sort((a,b) => b.acv - a.acv).slice(0, 10).map(r => {
+          const qb = r.quad==='Golden Zone'?'b-good':(r.quad==='High Acct / Low Opp'?'b-indigo':(r.quad==='Low Acct / High Opp'?'b-warn':'b-sky'));
+          return `<tr>
+            <td><strong>${r.acct}</strong><div style="font-size:10.6px;color:var(--text-muted);">${r.deal}</div></td>
+            <td class="td-muted">${r.team} · ${r.region==='North America'?'NA':r.region}</td>
+            <td>${r.rep}</td>
+            <td><span class="badge b-sky">${r.stage}</span></td>
+            <td class="td-num">${r.acctScore}</td>
+            <td class="td-num">${r.oppScore}</td>
+            <td class="td-num" style="color:${r.idle>=35?'var(--rose)':'var(--amber)'};">${r.idle}d</td>
+            <td class="td-num">${fmtK(r.acv)}</td>
+            <td><span class="badge ${qb}">${r.quad}</span></td>
+          </tr>`;
+        }).join('');
+      }
+    }
+
+    // TAB 4: HIGH-SCORE CLOSED LOST & UNQUALIFIED
+    function renderLost(sf) {
+      const list = LOST_OPPS.filter(matchRow);
+      const disp = list.filter(r => state.lostOut === 'All' || r.outcome === state.lostOut);
+      const lostCnt = list.filter(r => r.outcome === 'Closed Lost').length;
+      const tot = list.length || 1;
+      const reasonCounts = LOSS_REASONS.map(rs => list.filter(r => r.reason === rs).length);
+      const topIdx = reasonCounts.indexOf(Math.max(...reasonCounts));
+
+      document.getElementById('lk-cnt').textContent = list.length;
+      document.getElementById('lk-acv').textContent = fmtM(sum(list.map(r => r.acv)) / 1e6);
+      document.getElementById('lk-split').textContent = `Lost ${Math.round((lostCnt/tot)*100)}% · Unqual. ${100 - Math.round((lostCnt/tot)*100)}%`;
+      document.getElementById('lk-reason').textContent = LOSS_REASONS[topIdx].split(' / ')[0];
+      document.getElementById('lk-reason-sub').textContent = `${Math.round((reasonCounts[topIdx]/tot)*100)}% of high-score losses`;
+      document.getElementById('lk-wb').textContent = list.filter(r => r.winBack).length;
+
+      const rPairs = LOSS_REASONS.map((rs, i) => ({
+        rs: rs.replace('No Decision / Stalled', 'No Decision').replace('Price / Budget Cut', 'Price / Budget').replace('Competitor Selected', 'Competitor').replace('Bad Research Handover', 'Bad Handover'),
+        lost: list.filter(r => r.reason === rs && r.outcome === 'Closed Lost').length,
+        unq:  list.filter(r => r.reason === rs && r.outcome === 'Closed Unqualified').length
+      })).sort((a,b) => (b.lost+b.unq)-(a.lost+a.unq));
+
+      upsertChart('ch-lost-reason', {
+        type: 'bar',
+        data: {
+          labels: rPairs.map(p => p.rs),
+          datasets: [
+            { label: 'Closed Lost', data: rPairs.map(p => p.lost), backgroundColor: COLORS.rose, borderRadius: 4 },
+            { label: 'Unqualified', data: rPairs.map(p => p.unq), backgroundColor: COLORS.amber, borderRadius: 4 }
+          ]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: { duration: 240 },
+          plugins: { tooltip: TIP, legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 8 } } },
+          scales: { x: { stacked: true, beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { precision: 0 } }, y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } } }
+        }
+      });
+
+      const stLost = STAGES.map(s => +(sum(list.filter(r => r.stage === s && r.outcome === 'Closed Lost').map(r => r.acv)) / 1e6).toFixed(2));
+      const stUnq  = STAGES.map(s => +(sum(list.filter(r => r.stage === s && r.outcome === 'Closed Unqualified').map(r => r.acv)) / 1e6).toFixed(2));
+      upsertChart('ch-lost-stage', {
+        type: 'bar',
+        data: {
+          labels: STAGES,
+          datasets: [
+            { label: 'Closed Lost ($M)', data: stLost, backgroundColor: COLORS.indigo, borderRadius: 4 },
+            { label: 'Unqualified ($M)', data: stUnq,  backgroundColor: '#94A3B8', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: { duration: 240 },
+          plugins: { tooltip: TIP, legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 8 } } },
+          scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { maxTicksLimit: 6, callback: v => '$' + Number(v.toFixed(1)) + 'M' } } }
+        }
+      });
+
+      const tb = document.getElementById('lostTableBody');
+      if (!disp.length) {
+        tb.innerHTML = '<tr><td colspan="8" class="empty-state">No high-score lost deals match your filters.</td></tr>';
+      } else {
+        tb.innerHTML = disp.sort((a,b) => b.acv - a.acv).slice(0, 10).map(r => `<tr>
+          <td><strong>${r.acct}</strong><div style="font-size:10.5px;color:var(--text-muted);">${r.deal}</div></td>
+          <td><span class="badge ${r.outcome==='Closed Lost'?'b-bad':'b-warn'}">${r.outcome==='Closed Lost'?'Lost':'Unqual.'}</span></td>
+          <td class="td-muted">${r.stage}</td>
+          <td class="td-muted">${r.reason}</td>
+          <td class="td-num">${r.acctScore} / ${r.oppScore}</td>
+          <td class="td-num">${fmtK(r.acv)}</td>
+          <td class="td-muted">${r.closedDate}</td>
+          <td>${r.winBack ? '<span class="badge b-good">Eligible</span>' : '<span class="badge b-sky">Hold</span>'}</td>
+        </tr>`).join('');
+      }
+    }
+
+    // TAB 5: FY2026 ICP & STAGE TRACKER
+    function renderICP(sf, totalPipeM, totalOpps) {
+      const tierBase = [0.36, 0.31, 0.22, 0.11];
+      const stageSplit = [
+        [0.14, 0.20, 0.27, 0.21, 0.18],
+        [0.16, 0.23, 0.26, 0.19, 0.16],
+        [0.22, 0.25, 0.24, 0.16, 0.13],
+        [0.31, 0.29, 0.20, 0.12, 0.08]
+      ];
+      const tiers = state.icp === 'all' ? ICP_TIERS : [state.icp];
+      const activeTotal = state.icp === 'all' ? totalPipeM : totalPipeM;
+
+      document.getElementById('ik-acv').textContent = fmtM(activeTotal);
+      document.getElementById('ik-cnt').textContent = `${totalOpps.toLocaleString()} open opps closing FY26`;
+      document.getElementById('ik-top').textContent = state.icp === 'all' ? '67.0%' : (state.icp.includes('Tier 1')||state.icp.includes('Tier 2') ? '100%' : '0%');
+      const lateShare = tiers.reduce((acc, t) => {
+        const idx = ICP_TIERS.indexOf(t);
+        const w = state.icp === 'all' ? tierBase[idx] : 1;
+        return acc + w * (stageSplit[idx][3] + stageSplit[idx][4]);
+      }, 0);
+      document.getElementById('ik-late').textContent = fmtM(activeTotal * lateShare);
+      document.getElementById('ik-slip').textContent = Math.max(2, Math.round(58 * sf.total));
+
+      const stageCols = [COLORS.slate, '#475569', COLORS.sky, COLORS.indigo, COLORS.teal];
+      const tierACV = tiers.map(t => {
+        const idx = ICP_TIERS.indexOf(t);
+        return state.icp === 'all' ? totalPipeM * tierBase[idx] : totalPipeM;
+      });
+
+      upsertChart('ch-icp-stage', {
+        type: 'bar',
+        data: {
+          labels: tiers.map(t => t.replace('Tier ', 'T')),
+          datasets: STAGES.map((st, si) => ({
+            label: st,
+            data: tiers.map((t, ti) => +(tierACV[ti] * stageSplit[ICP_TIERS.indexOf(t)][si]).toFixed(2)),
+            backgroundColor: stageCols[si], borderRadius: 3
+          }))
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: { duration: 240 },
+          plugins: { tooltip: TIP, legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 8, font: { size: 10.5 } } } },
+          scales: { x: { stacked: true, grid: { display: false }, ticks: { font: { weight: '600' } } }, y: { stacked: true, beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { maxTicksLimit: 6, callback: v => '$' + Number(v.toFixed(1)) + 'M' } } }
+        }
+      });
+
+      const qList = state.qtr === 'all' ? QUARTERS : [state.qtr];
+      const qW = { Q1: 0.22, Q2: 0.25, Q3: 0.24, Q4: 0.29 };
+      const tCols = [COLORS.teal, COLORS.indigo, COLORS.sky, '#94A3B8'];
+      upsertChart('ch-icp-qtr', {
+        type: 'bar',
+        data: {
+          labels: qList.map(q => q + ' 2026'),
+          datasets: tiers.map((t) => {
+            const idx = ICP_TIERS.indexOf(t);
+            const share = state.icp === 'all' ? tierBase[idx] : 1;
+            return {
+              label: t.replace('Tier ', 'T'),
+              data: qList.map(q => +(activeTotal * share * (state.qtr==='all' ? qW[q] : 1)).toFixed(2)),
+              backgroundColor: tCols[idx], borderRadius: 4
+            };
+          })
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: { duration: 240 },
+          plugins: { tooltip: TIP, legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 8, font: { size: 10.5 } } } },
+          scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { maxTicksLimit: 6, callback: v => '$' + Number(v.toFixed(1)) + 'M' } } }
+        }
+      });
+
+      const tb = document.getElementById('icpMatrixBody');
+      tb.innerHTML = tiers.map((t, ti) => {
+        const idx = ICP_TIERS.indexOf(t);
+        const rowTot = tierACV[ti];
+        const slip = Math.max(1, Math.round([12, 16, 18, 12][idx] * sf.repShare * sf.qtrM));
+        const cells = stageSplit[idx].map(s => `<td class="td-num">${fmtM(rowTot * s)}</td>`).join('');
+        return `<tr><td><strong>${t}</strong></td>${cells}<td class="td-num"><strong>${fmtM(rowTot)}</strong></td><td class="td-num" style="color:${slip>=14?'var(--rose)':'var(--amber)'};">${slip} deals</td></tr>`;
+      }).join('');
+    }
+
+    // TAB 6: REP & SVP HIERARCHY TRACKER
+    function renderRepTracker(sf) {
+      const m = sf.icpM * sf.qtrM;
+      const reps = [...sf.repsF].sort((a,b) => b.pipe - a.pipe);
+      const totPipe = sum(reps.map(r => r.pipe * PIPE_SCALE * m));
+      const totQuota = sum(reps.map(r => r.quota * PIPE_SCALE * m));
+      const cov = totQuota ? totPipe / totQuota : 0;
+      const svps = new Set(reps.map(r => r.svp));
+      const teams = new Set(reps.map(r => r.team));
+
+      document.getElementById('rk-reps').textContent = reps.length;
+      document.getElementById('rk-svps').textContent = `${svps.size} SVP${svps.size===1?'':'s'} · ${teams.size} sales pod${teams.size===1?'':'s'}`;
+      document.getElementById('rk-pipe').textContent = fmtM(totPipe);
+      document.getElementById('rk-cov').textContent = cov.toFixed(1) + '×';
+      document.getElementById('rk-slip').textContent = sum(reps.map(r => Math.max(0, Math.round(r.slipped * m))));
+
+      const stageCols = [COLORS.slate, '#475569', COLORS.sky, COLORS.indigo, COLORS.teal];
+      upsertChart('ch-rep-stage', {
+        type: 'bar',
+        data: {
+          labels: reps.map(r => r.name),
+          datasets: STAGES.map((st, si) => ({
+            label: st,
+            data: reps.map(r => +(r.stageMix[si] * PIPE_SCALE * m).toFixed(2)),
+            backgroundColor: stageCols[si], borderRadius: 2
+          }))
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: { duration: 240 },
+          plugins: { tooltip: TIP, legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 8, font: { size: 10.2 } } } },
+          scales: {
+            x: { stacked: true, beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { maxTicksLimit: 6, callback: v => '$' + Number(v.toFixed(1)) + 'M' } },
+            y: { stacked: true, grid: { display: false }, ticks: { autoSkip: false, font: { size: 10.8, weight: '600' } } }
+          }
+        }
+      });
+
+      const svpList = ['Claire Bennett', 'Henrik Lindholm', 'Rohan Kulkarni'].filter(s => reps.some(r => r.svp === s));
+      const svpCov = svpList.map(s => {
+        const sub = reps.filter(r => r.svp === s);
+        return +(sum(sub.map(r => r.pipe * PIPE_SCALE)) / sum(sub.map(r => r.quota * PIPE_SCALE))).toFixed(2);
+      });
+      upsertChart('ch-rep-svp', {
+        type: 'bar',
+        data: {
+          labels: svpList.map(s => s.split(' ')[0] + ' (' + REPS_MASTER.find(r=>r.svp===s).region.replace('North America','NA') + ')'),
+          datasets: [{
+            label: 'Coverage (×)', data: svpCov,
+            backgroundColor: svpCov.map(v => v >= 3.0 ? COLORS.emerald : (v >= 2.5 ? COLORS.teal : COLORS.amber)),
+            borderRadius: 6, barPercentage: 0.5,
+            datalabels: { display: true, anchor: 'end', align: 'top', offset: 3, color: '#0F172A', font: { size: 11, weight: '700' }, formatter: v => v.toFixed(1) + '×' }
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: { duration: 240 },
+          plugins: { tooltip: { ...TIP, callbacks: { label: c => `Coverage: ${c.raw.toFixed(2)}× quota` } }, legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { weight: '600' } } },
+            y: { beginAtZero: true, max: niceMax(Math.max(...svpCov, 3.0), 1.28), grid: { color: '#F1F5F9' }, ticks: { callback: v => Number(v.toFixed(1)) + '×' } }
+          }
+        }
+      });
+
+      const tb = document.getElementById('repScoreBody');
+      tb.innerHTML = reps.map(r => {
+        const pVal = r.pipe * PIPE_SCALE * m;
+        const qVal = Math.max(0.08, r.quota * PIPE_SCALE * m);
+        const cv = pVal / qVal;
+        const sl = Math.max(0, Math.round(r.slipped * m));
+        const cb = cv >= 3.0 ? 'b-good' : (cv >= 2.5 ? 'b-warn' : 'b-bad');
+        return `<tr>
+          <td><strong>${r.name}</strong></td>
+          <td class="td-muted">${r.svp}</td>
+          <td class="td-muted">${r.team}</td>
+          <td class="td-muted">${r.region==='North America'?'NA':r.region}</td>
+          <td class="td-num">${Math.max(2, Math.round(r.opps * m))}</td>
+          <td class="td-num">${fmtM(pVal)}</td>
+          <td class="td-num">${fmtM(qVal)}</td>
+          <td><span class="badge ${cb}">${cv.toFixed(1)}×</span></td>
+          <td class="td-num" style="color:${sl>=5?'var(--rose)':'var(--text-main)'};">${sl}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    // TAB 7: PRODUCT & SUB-REGION TREND (Generic B2B SaaS)
+    function renderProducts(sf) {
+      const m = sf.repShare;
+      document.getElementById('pk-ws').textContent = fmtM(Math.max(0.8, 11.4 * m));
+      document.getElementById('pk-multi').textContent = (state.region==='APAC' ? '56.4%' : (state.region==='North America' ? '66.2%' : '61.8%'));
+
+      const pCols = [COLORS.teal, COLORS.indigo, COLORS.sky, COLORS.emerald, COLORS.amber, COLORS.rose];
+      const baseSeries = [
+        [68,69,70,71,71,72,73,74,74,75,76,77], // Core Platform
+        [36,38,40,42,43,45,46,48,50,51,53,55], // Analytics Suite
+        [32,33,35,36,37,39,40,41,42,44,45,47], // API Connect
+        [28,29,30,30,31,32,33,34,35,36,37,38], // Security Shield
+        [22,23,24,25,26,27,28,29,31,32,33,35], // Automation Hub
+        [18,19,20,21,21,22,23,24,25,26,27,28]  // Mobile SDK
+      ];
+      upsertChart('ch-prod-trend', {
+        type: 'line',
+        data: {
+          labels: MONTHS_12,
+          datasets: PRODUCTS.map((p, i) => ({
+            label: p, data: baseSeries[i].map(v => Math.round(v * (0.4 + 0.6 * m) * 10)),
+            borderColor: pCols[i], backgroundColor: pCols[i], borderWidth: 2, tension: 0.35, pointRadius: 2.2
+          }))
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: { duration: 240 },
+          plugins: { tooltip: TIP, legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 7, padding: 8, font: { size: 9.8 } } } },
+          scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { maxTicksLimit: 6 } } }
+        }
+      });
+
+      const oppAcv = [11.2, 8.9, 6.4, 5.1, 4.3, 2.7].map(v => +(v * sf.total).toFixed(2));
+      const accts = [770, 550, 470, 380, 350, 280].map(v => Math.max(12, Math.round(v * m)));
+      upsertChart('ch-prod-acv', {
+        type: 'bar',
+        data: {
+          labels: PRODUCTS.map(p => p.split(' ')[0]),
+          datasets: [
+            { label: 'Active Accounts', data: accts, type: 'line', yAxisID: 'y1', order: 1, borderColor: COLORS.indigo, backgroundColor: COLORS.indigo, borderWidth: 2.2, pointRadius: 4, pointBackgroundColor: '#FFFFFF', pointBorderWidth: 2 },
+            { label: 'Open Opp ACV ($M)', data: oppAcv, yAxisID: 'y', order: 2, backgroundColor: 'rgba(15,118,110,0.85)', borderRadius: 5, barPercentage: 0.56 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: { duration: 240 },
+          plugins: { tooltip: TIP, legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 8, font: { size: 10.5 } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { weight: '600', size: 10.8 } } },
+            y: { beginAtZero: true, max: niceMax(Math.max(...oppAcv, 0.5), 1.25), grid: { color: '#F1F5F9' }, ticks: { maxTicksLimit: 6, callback: v => '$' + Number(v.toFixed(1)) + 'M' } },
+            y1: { position: 'right', beginAtZero: true, max: niceMax(Math.max(...accts, 10), 1.25), grid: { drawOnChartArea: false }, ticks: { maxTicksLimit: 6 } }
+          }
+        }
+      });
+
+      // Heatmap
+      const subRows = SUB_REGIONS.map((s, i) => ({ ...s, vals: PROD_ADOPTION[i] })).filter(s => state.region==='all'||s.region===state.region);
+      let hHtml = '<table class="heatmap-table"><thead><tr><th>Sub-Region</th>' + PRODUCTS.map(p => `<th>${p.split(' ')[0]}</th>`).join('') + '</tr></thead><tbody>';
+      subRows.forEach(sr => {
+        hHtml += `<tr><td class="hm-row-label">${sr.name}</td>`;
+        sr.vals.forEach((v, pi) => {
+          const c = adoptColor(v);
+          hHtml += `<td class="hm-cell" style="background:${c.bg};color:${c.fg};" title="${sr.name} · ${PRODUCTS[pi]}: ${v}% accounts">${v}%</td>`;
+        });
+        hHtml += '</tr>';
+      });
+      hHtml += '</tbody></table>';
+      document.getElementById('prodHeatmap').innerHTML = hHtml;
+
+      const wsPlays = [
+        { sub:'DACH',             region:'EMEA',          sku:'Security Shield', accts:148, arr:2.4 },
+        { sub:'SEA',              region:'APAC',          sku:'Automation Hub',  accts:119, arr:1.9 },
+        { sub:'US-East',          region:'North America', sku:'Mobile SDK',      accts:164, arr:2.8 },
+        { sub:'France & Benelux', region:'EMEA',          sku:'Analytics Suite', accts:112, arr:2.1 },
+        { sub:'Canada',           region:'North America', sku:'API Connect',     accts:96,  arr:1.5 },
+        { sub:'ANZ',              region:'APAC',          sku:'Security Shield', accts:72,  arr:1.1 }
+      ].filter(w => state.region==='all'||w.region===state.region);
+      document.getElementById('pk-ws').textContent = fmtM(sum(wsPlays.map(w => w.arr)));
+      document.getElementById('wsTableBody').innerHTML = wsPlays.map(w =>
+        `<tr><td><strong>${w.sub}</strong></td><td><span class="badge b-indigo">${w.sku}</span></td><td class="td-num">${w.accts}</td><td class="td-num" style="color:var(--teal-dark);">${fmtM(w.arr)}</td></tr>`
+      ).join('');
+    }
+
+    // TAB 8: PRE-SALES TICKET COVERAGE & RUNWAY DAYS
+    function renderTickets() {
+      const list = TICKET_REGIONS.filter(t => (state.svp==='all'||t.svp===state.svp)&&(state.region==='all'||t.region===state.region));
+      const openTot = sum(list.map(t => t.open));
+      const burnTot = sum(list.map(t => t.reps * t.rpw));
+      const repsTot = sum(list.map(t => t.reps));
+      const avgRpw = repsTot ? burnTot / repsTot : 0;
+      const avgRunway = burnTot ? (openTot / burnTot) * 5 : 0;
+      const aged15 = sum(list.map(t => t.age[3]));
+
+      document.getElementById('tk-open').textContent = openTot;
+      document.getElementById('tk-rpw').textContent = avgRpw.toFixed(1);
+      document.getElementById('tk-run').textContent = avgRunway.toFixed(1) + 'd';
+      document.getElementById('tk-old').textContent = aged15;
+
+      upsertChart('ch-tkt-reg', {
+        type: 'bar',
+        data: {
+          labels: list.map(t => t.region.replace('North America','NA')),
+          datasets: [
+            { label: 'Tickets / Rep / Wk', data: list.map(t => t.rpw), type: 'line', yAxisID: 'y1', order: 1, borderColor: COLORS.indigo, backgroundColor: COLORS.indigo, borderWidth: 2.5, pointRadius: 5, pointBackgroundColor: '#FFFFFF', pointBorderWidth: 2, datalabels: { display: true, align: 'top', offset: 6, color: '#312E81', backgroundColor: 'rgba(255,255,255,0.94)', borderRadius: 4, padding: 2, font: { size: 10.5, weight: '700' }, formatter: v => v + '/wk' } },
+            { label: 'Open Tickets', data: list.map(t => t.open), yAxisID: 'y', order: 2, backgroundColor: 'rgba(15,118,110,0.88)', borderRadius: 6, barPercentage: 0.48, datalabels: { display: true, anchor: 'start', align: 'top', offset: 6, color: '#FFFFFF', font: { size: 11, weight: '700' } } }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: { duration: 240 },
+          plugins: { tooltip: TIP, legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 8 } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { weight: '600' } } },
+            y: { beginAtZero: true, max: niceMax(Math.max(...list.map(t=>t.open), 40), 1.25), grid: { color: '#F1F5F9' } },
+            y1: { position: 'right', beginAtZero: true, max: 25, grid: { drawOnChartArea: false }, ticks: { callback: v => v + '/wk' } }
+          }
+        }
+      });
+
+      const ageLabels = ['0–3d', '4–7d', '8–14d', '15+d'];
+      const ageCols = [COLORS.emerald, COLORS.sky, COLORS.amber, COLORS.rose];
+      upsertChart('ch-tkt-age', {
+        type: 'bar',
+        data: {
+          labels: list.map(t => t.region.replace('North America','NA')),
+          datasets: ageLabels.map((al, i) => ({ label: al, data: list.map(t => t.age[i]), backgroundColor: ageCols[i], borderRadius: 3 }))
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: { duration: 240 },
+          plugins: { tooltip: TIP, legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 8 } } },
+          scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, grid: { color: '#F1F5F9' } } }
+        }
+      });
+
+      const tb = document.getElementById('tktTableBody');
+      tb.innerHTML = list.map(t => {
+        const burn = t.reps * t.rpw;
+        const rw = (t.open / burn) * 5;
+        const st = rw > 12 ? ['b-bad','Backlog Risk'] : (rw < 5 ? ['b-warn','Starved Queue'] : ['b-good','Healthy Buffer']);
+        return `<tr>
+          <td><strong>${t.region}</strong></td>
+          <td class="td-num">${t.reps}</td>
+          <td class="td-num">${t.open}</td>
+          <td class="td-num">${t.rpw.toFixed(1)}</td>
+          <td class="td-num">${burn.toFixed(0)} / wk</td>
+          <td class="td-num">${rw.toFixed(1)} days</td>
+          <td><span class="badge ${st[0]}">${st[1]}</span></td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('runwayGauges').innerHTML = list.map(t => {
+        const rw = (t.open / (t.reps * t.rpw)) * 5;
+        const pct = Math.min(100, (rw / 16) * 100);
+        const col = rw > 12 ? COLORS.rose : (rw < 5 ? COLORS.amber : COLORS.emerald);
+        const tag = rw > 12 ? 'Reallocate SEs' : (rw < 5 ? 'Pull Inbound' : 'Balanced');
+        return `<div class="runway-tile">
+          <div class="rw-top"><span>${t.region}</span><span style="color:${col};">${rw.toFixed(1)}d</span></div>
+          <div class="rw-bar"><div class="rw-fill" style="width:${pct}%;background:${col};"></div></div>
+          <div class="rw-meta"><span>0d</span><span>Target 5–12d</span><span>${tag}</span></div>
+        </div>`;
+      }).join('');
+    }
+
+    // TAB 9: LIVE CORRELATION & REGRESSION LAB
+    const VAR_LABELS = {
+      acctScore: 'Account Score', oppScore: 'Opp Score', hygiene: 'Hygiene %',
+      tat: 'Research TAT (d)', products: 'Product Count', winProb: 'Win Prob (%)',
+      acv: 'Deal ACV ($K)', dwell: 'Stage Dwell (d)'
+    };
+
+    function renderRegression() {
+      let rows = REGRESSION_ROWS.filter(matchRow);
+      if (rows.length < 8) rows = REGRESSION_ROWS; // Preserve statistical validity if slice too tiny
+      const xKey = state.regX, yKey = state.regY;
+      const xs = rows.map(r => r[xKey]);
+      const ys = rows.map(r => r[yKey]);
+      const fit = olsRegression(xs, ys);
+
+      document.getElementById('regEquation').textContent = `${VAR_LABELS[yKey]} = ${fit.slope.toFixed(2)} × (${VAR_LABELS[xKey]}) ${fit.intercept >= 0 ? '+' : '−'} ${Math.abs(fit.intercept).toFixed(2)}`;
+      document.getElementById('regSummaryBadge').textContent = `Pearson r = ${fit.r.toFixed(3)} · R² = ${(fit.r2 * 100).toFixed(1)}% · p ${fit.pLabel}`;
+      document.getElementById('st-r').textContent = fit.r.toFixed(3);
+      document.getElementById('st-r-desc').textContent = Math.abs(fit.r)>=0.6 ? 'Strong '+(fit.r>0?'positive':'inverse') : (Math.abs(fit.r)>=0.35 ? 'Moderate' : 'Weak');
+      document.getElementById('st-r2').textContent = (fit.r2 * 100).toFixed(1) + '%';
+      document.getElementById('st-b1').textContent = fit.slope.toFixed(2);
+      document.getElementById('st-b0').textContent = fit.intercept.toFixed(2);
+      document.getElementById('st-p').textContent = fit.pLabel;
+      document.getElementById('st-t').textContent = `t = ${fit.tStat.toFixed(2)}`;
+      document.getElementById('st-n').textContent = `n = ${fit.n}`;
+      document.getElementById('st-rse').textContent = `RSE = ${fit.rse.toFixed(2)}`;
+      document.getElementById('scatterTitle').textContent = `${VAR_LABELS[xKey]} → ${VAR_LABELS[yKey]} (Live OLS Fit)`;
+
+      const xMin = Math.min(...xs), xMax = Math.max(...xs);
+      const linePts = [
+        { x: xMin, y: fit.slope * xMin + fit.intercept },
+        { x: xMax, y: fit.slope * xMax + fit.intercept }
+      ];
+      const ciHi = [], ciLo = [];
+      for (let i = 0; i <= 10; i++) {
+        const xv = xMin + (xMax - xMin) * (i / 10);
+        const yh = fit.slope * xv + fit.intercept;
+        const band = 1.96 * fit.rse * Math.sqrt(1/fit.n + ((xv - fit.mx)**2) / (fit.sxx || 1));
+        ciHi.push({ x: xv, y: yh + band });
+        ciLo.push({ x: xv, y: yh - band });
+      }
+      const tierCol = { 'Tier 1 Strategic': COLORS.teal, 'Tier 2 Enterprise': COLORS.indigo, 'Tier 3 Mid-Market': COLORS.sky, 'Tier 4 Non-ICP': '#94A3B8' };
+
+      upsertChart('ch-reg-scatter', {
+        type: 'scatter',
+        data: {
+          datasets: [
+            { label: '95% CI Upper', data: ciHi, type: 'line', borderColor: 'rgba(15,118,110,0.35)', borderDash: [4,4], borderWidth: 1.2, pointRadius: 0, fill: '+1', backgroundColor: 'rgba(15,118,110,0.08)' },
+            { label: '95% CI Lower', data: ciLo, type: 'line', borderColor: 'rgba(15,118,110,0.35)', borderDash: [4,4], borderWidth: 1.2, pointRadius: 0, fill: false },
+            { label: 'OLS Fit Line', data: linePts, type: 'line', borderColor: COLORS.tealDark, borderWidth: 2.5, pointRadius: 0 },
+            ...ICP_TIERS.map(t => ({
+              label: t.replace('Tier ', 'T'),
+              data: rows.filter(r => r.icp === t).map(r => ({ x: r[xKey], y: r[yKey], acct: r.acct })),
+              backgroundColor: tierCol[t], pointRadius: 5, pointHoverRadius: 7
+            }))
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: { duration: 0 },
+          plugins: {
+            tooltip: { ...TIP, callbacks: { label: c => c.raw.acct ? `${c.raw.acct}: (${c.raw.x}, ${c.raw.y})` : `Fit: ${c.raw.y.toFixed(1)}` } },
+            legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 7, filter: it => !it.text.includes('CI') } }
+          },
+          scales: {
+            x: { title: { display: true, text: VAR_LABELS[xKey], font: { size: 11, weight: '600' } }, grid: { color: '#F1F5F9' } },
+            y: { title: { display: true, text: VAR_LABELS[yKey], font: { size: 11, weight: '600' } }, grid: { color: '#F1F5F9' } }
+          }
+        }
+      });
+
+      // 6x6 Pearson Correlation Matrix Heatmap
+      const mKeys = ['acctScore', 'oppScore', 'hygiene', 'tat', 'products', 'acv'];
+      const mShort = ['Acct', 'Opp', 'Hygiene', 'TAT', 'SKUs', 'ACV'];
+      let cm = '<table class="heatmap-table"><thead><tr><th></th>' + mShort.map(s => `<th>${s}</th>`).join('') + '</tr></thead><tbody>';
+      mKeys.forEach((k1, i) => {
+        cm += `<tr><td class="hm-row-label">${mShort[i]}</td>`;
+        mKeys.forEach((k2) => {
+          const rv = pearsonR(rows.map(r => r[k1]), rows.map(r => r[k2]));
+          const c = corrColor(rv);
+          cm += `<td class="hm-cell" style="background:${c.bg};color:${c.fg};" title="${VAR_LABELS[k1]} vs ${VAR_LABELS[k2]}: r = ${rv.toFixed(3)}">${rv.toFixed(2)}</td>`;
+        });
+        cm += '</tr>';
+      });
+      cm += '</tbody></table>';
+      document.getElementById('corrMatrix').innerHTML = cm;
+
+      // Dynamic Driver Ranking vs Active Y Variable
+      const driverPool = ['acctScore', 'oppScore', 'hygiene', 'products', 'tat', 'acv', 'dwell'].filter(k => k !== yKey).slice(0, 5);
+      const yArr = rows.map(r => r[yKey]);
+      const betas = driverPool.map(k => ({
+        lbl: VAR_LABELS[k],
+        val: +pearsonR(rows.map(r => r[k]), yArr).toFixed(2)
+      })).sort((a,b) => Math.abs(b.val) - Math.abs(a.val));
+      document.getElementById('betaTitle').textContent = `Predictor Correlation (r) vs. ${VAR_LABELS[yKey]}`;
+
+      upsertChart('ch-reg-beta', {
+        type: 'bar',
+        data: {
+          labels: betas.map(b => b.lbl),
+          datasets: [{
+            label: `Correlation (r) vs ${VAR_LABELS[yKey]}`,
+            data: betas.map(b => b.val),
+            backgroundColor: betas.map(b => b.val >= 0 ? COLORS.teal : COLORS.rose),
+            borderRadius: 5, barPercentage: 0.58,
+            datalabels: { display: true, anchor: 'end', align: ctx => ctx.dataset.data[ctx.dataIndex]>=0 ? 'right' : 'left', offset: 6, clamp: true, backgroundColor: 'rgba(255,255,255,0.9)', borderRadius: 3, padding: { left: 3, right: 3, top: 1, bottom: 1 }, color: '#0F172A', font: { size: 10.5, weight: '700' }, formatter: v => (v>=0?'+':'') + v.toFixed(2) }
+          }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: { duration: 0 },
+          plugins: { tooltip: TIP, legend: { display: false } },
+          scales: {
+            x: { min: -1.18, max: 1.18, grid: { color: c => c.tick.value === 0 ? '#0F172A' : '#F1F5F9' }, ticks: { stepSize: 0.5, callback: v => Math.abs(v) <= 1 ? v.toFixed(1) : '' } },
+            y: { grid: { display: false }, ticks: { font: { weight: '600', size: 11 } } }
+          }
+        }
+      });
+
+      // Residual Diagnostics
+      const residPts = rows.map((r, i) => ({ x: fit.slope * r[xKey] + fit.intercept, y: +fit.resids[i].toFixed(2), acct: r.acct }));
+      upsertChart('ch-reg-resid', {
+        type: 'scatter',
+        data: {
+          datasets: [{ label: 'Residual (y − ŷ)', data: residPts, backgroundColor: 'rgba(67,56,202,0.68)', pointRadius: 4.5 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: { duration: 0 },
+          plugins: { tooltip: { ...TIP, callbacks: { label: c => `${c.raw.acct}: Pred ${c.raw.x.toFixed(1)}, Resid ${c.raw.y}` } }, legend: { display: false } },
+          scales: {
+            x: { title: { display: true, text: 'Predicted ŷ', font: { size: 11, weight: '600' } }, grid: { color: '#F1F5F9' } },
+            y: { title: { display: true, text: 'Residual (Actual − Pred)', font: { size: 11, weight: '600' } }, grid: { color: c => c.tick.value === 0 ? '#E11D48' : '#F1F5F9', lineWidth: c => c.tick.value === 0 ? 1.5 : 1 } }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 5. CSV EXPORT HELPER (100% Working Client-Side Download)
+    // =========================================================================
+    function exportCSV(kind) {
+      let rows = [], filename = 'export.csv';
+      if (kind === 'hygiene') {
+        rows = HYGIENE_RECORDS.filter(r => (state.svp==='all'||r.svp===state.svp)&&(state.region==='all'||r.region===state.region)&&(state.hygObj==='All'||r.obj===state.hygObj));
+        filename = 'crm_hygiene_action_list.csv';
+      } else if (kind === 'unpicked') {
+        rows = UNPICKED_OPPS.filter(matchRow).filter(r => state.unpQuad==='All'||r.quad===state.unpQuad);
+        filename = 'unpicked_researched_opps.csv';
+      } else {
+        rows = LOST_OPPS.filter(matchRow).filter(r => state.lostOut==='All'||r.outcome===state.lostOut);
+        filename = 'high_score_lost_winback.csv';
+      }
+      if (!rows.length) return;
+      const cols = Object.keys(rows[0]);
+      const csv = [cols.join(','), ...rows.map(r => cols.map(c => `"${String(r[c]).replace(/"/g,'""')}"`).join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    // =========================================================================
+    // 6. NAVIGATION & EVENT WIRING
+    // =========================================================================
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const contentArea = document.getElementById('contentArea');
+
+    function switchTab(id) {
+      state.activeTab = id;
+      document.querySelectorAll('#navList .nav-item').forEach(el => el.classList.toggle('active', el.dataset.tab === id));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === id));
+      document.getElementById('topbarTitle').textContent = TAB_TITLES[id] || 'Sales Analytics Dashboard';
+      contentArea.scrollTop = 0;
+      sidebar.classList.remove('mobile-open');
+      requestAnimationFrame(() => Object.values(charts).forEach(c => c && c.resize()));
+    }
+
+    document.querySelectorAll('#navList .nav-item').forEach(el => el.addEventListener('click', () => switchTab(el.dataset.tab)));
+    document.getElementById('sidebarToggle').addEventListener('click', () => {
+      if (window.innerWidth <= 900) sidebar.classList.toggle('mobile-open');
+      else { sidebar.classList.toggle('collapsed'); setTimeout(() => Object.values(charts).forEach(c => c && c.resize()), 230); }
+    });
+    backdrop.addEventListener('click', () => sidebar.classList.remove('mobile-open'));
+
+    document.getElementById('s-svp').addEventListener('change', e => { state.svp = e.target.value; populateRegionDropdown(); populateTeamDropdown(); renderAll(); });
+    document.getElementById('s-region').addEventListener('change', e => { state.region = e.target.value; populateTeamDropdown(); renderAll(); });
+    document.getElementById('s-team').addEventListener('change', e => { state.team = e.target.value; renderAll(); });
+    document.getElementById('s-icp').addEventListener('change', e => { state.icp = e.target.value; renderAll(); });
+    document.getElementById('s-qtr').addEventListener('change', e => { state.qtr = e.target.value; renderAll(); });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      state.svp = 'all'; state.region = 'all'; state.team = 'all'; state.icp = 'all'; state.qtr = 'all';
+      state.hygObj = 'All'; state.unpQuad = 'All'; state.lostOut = 'All';
+      document.getElementById('s-svp').value = 'all';
+      populateRegionDropdown();
+      document.getElementById('s-icp').value = 'all';
+      document.getElementById('s-qtr').value = 'all';
+      populateTeamDropdown();
+      document.querySelectorAll('#hygObjPills .filter-pill').forEach(p => p.classList.toggle('active', p.dataset.obj==='All'));
+      document.querySelectorAll('#unpQuadPills .filter-pill').forEach(p => p.classList.toggle('active', p.dataset.q==='All'));
+      document.querySelectorAll('#lostOutPills .filter-pill').forEach(p => p.classList.toggle('active', p.dataset.out==='All'));
+      renderAll();
+    });
+
+    document.querySelectorAll('#hygObjPills .filter-pill').forEach(p => p.addEventListener('click', () => {
+      state.hygObj = p.dataset.obj;
+      document.querySelectorAll('#hygObjPills .filter-pill').forEach(x => x.classList.toggle('active', x===p));
+      renderHygiene(getScaleFactor());
+    }));
+    document.querySelectorAll('#unpQuadPills .filter-pill').forEach(p => p.addEventListener('click', () => {
+      state.unpQuad = p.dataset.q;
+      document.querySelectorAll('#unpQuadPills .filter-pill').forEach(x => x.classList.toggle('active', x===p));
+      renderUnpicked(getScaleFactor());
+    }));
+    document.querySelectorAll('#lostOutPills .filter-pill').forEach(p => p.addEventListener('click', () => {
+      state.lostOut = p.dataset.out;
+      document.querySelectorAll('#lostOutPills .filter-pill').forEach(x => x.classList.toggle('active', x===p));
+      renderLost(getScaleFactor());
+    }));
+
+    document.getElementById('reg-x').addEventListener('change', e => { state.regX = e.target.value; renderRegression(); });
+    document.getElementById('reg-y').addEventListener('change', e => { state.regY = e.target.value; renderRegression(); });
+
+    document.getElementById('glossarySearch').addEventListener('input', e => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('#glossaryGrid .glossary-card').forEach(c => c.style.display = (!q || c.textContent.toLowerCase().includes(q)) ? 'flex' : 'none');
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      populateRegionDropdown();
+      populateTeamDropdown();
+      renderAll();
+    });
+  </script>
+</body>
+</html>

@@ -9,7 +9,7 @@
 > **Transforming raw operational noise into predictable revenue and executive clarity.**  
 Welcome to my **Commercial Analytics & Business Intelligence** portfolio. Backed by 4+ years of cross-regional experience across EMEA & APAC, this repository showcases production-grade data modeling, automated ETL pipelines, predictive revenue forecasting, and interactive decision suites engineered to eliminate operational bottlenecks and drive measurable business growth.
 
-The portfolio is structured into four specialized domain repositories below:
+The portfolio is structured into five specialized domain repositories below:
 
 ---
 
@@ -18,6 +18,7 @@ The portfolio is structured into four specialized domain repositories below:
 | Project Domain | Core Focus & Methodology | Primary Tech Stack | Explore Domain |
 | :--- | :--- | :--- | :--- |
 | **📈 RevOps Projects** | Deal Slippage Diagnostics, Pipeline Health Scoring, ACV Benchmarks, CRM Governance | Salesforce, SQL, Power BI, DAX | [📁 View RevOps Projects](./RevOps-Projects) |
+| **🎯 Sales Analytics Projects** | CRM Hygiene, Unpicked Opps, Lost/Unqual. Diagnostics, FY26 ICP & Rep Tracking, Ticket Runway, Live OLS Regression | Salesforce, SQL, Applied Stats, Chart.js | [📁 View Sales Analytics](./Sales-Analytics-Projects) |
 | **📊 Commercial Analytics Projects** | Workforce Capacity Modeling, Sprint Benchmark Allocation, Ticket Complexity, TAT SLA | Tableau, SQL, Excel Modeling | [📁 View Commercial Analytics](./Commercial-Analytics-Projects) |
 | **🐍 Python Projects** | 5 Production Analytics Suites: E-Commerce Market Basket, Zomato Geospatial, S&P 500 Time Series, YouTube NLP, IPL Match Telemetry | Python (Pandas, NumPy, NLP, Stats) | [📁 View Python Projects](./Python-Projects) |
 | **💾 SQL Projects** | 2 Enterprise Production Suites: Supermart Commercial Retail Analytics & CRM Pipeline Health Scoring | PostgreSQL, Snowflake, MS SQL | [📁 View SQL Projects](./SQL-Projects) |
@@ -35,6 +36,10 @@ For hiring managers and recruiters looking for immediate interactive product dem
 2. **[Utilization & Efficiency Tracker (click to open)](https://sachin2922.github.io/Sachin-Analytics-Portfolio/Commercial-Analytics-Projects/Utilization%20%26%20Efficiency%20Tracker.html)**  
    *Full-scale workforce capacity planning suite tracking team utilization, timesheet allocation, ticket resolution velocity, and system TAT benchmarks.*  
    * **Key Outcome:** -60% manual reporting overhead, +40% TAT delivery acceleration.
+
+3. **[Sales Analytics Dashboard (click to open)](https://sachin2922.github.io/Sachin-Analytics-Portfolio/Sales-Analytics-Projects/Sales_Analytics_Dashboard.html)**  
+   *10-tab Salesforce CRM operational suite uniting data hygiene, unpicked researched opportunities, high-score loss diagnostics, FY2026 ICP & SVP/rep tracking, B2B SaaS sub-region usage, ticket runway days, live OLS regression, and a 21-formula glossary.*  
+   * **Key Outcome:** Zero blind spots across 7 CRM operational reports + live statistical driver modeling.
 
 ---
 
