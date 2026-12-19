@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Sentiment NLP Engine — Sachin Analytics Portfolio</title>
+  <meta name="description" content="Applied TextBlob NLP sentiment scoring, Unicode emoji mining, category engagement benchmarking, and headline syntax testing across hundreds of thousands of trending YouTube comments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../../assets/case-study.css" />
+</head>
+<body data-accent="indigo">
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a class="back-link" href="../../index.html"><i class="fa-solid fa-arrow-left"></i> Portfolio</a>
+        <div class="crumb">Case Study / <strong>Python · YouTube NLP</strong></div>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle light / dark theme" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/Python-Projects/Youtube%20Text%20Data%20Analytics" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github"></i> View Code
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <div class="cs-kicker">NLP &amp; Social Analytics · Audience Sentiment</div>
+        <h1 class="cs-title">YouTube Audience Sentiment, Emoji &amp; Virality Analytics</h1>
+        <p class="cs-lead">Applied TextBlob NLP sentiment scoring, Unicode emoji mining, category engagement benchmarking, and headline syntax testing across hundreds of thousands of trending YouTube comments.</p>
+        <div class="cs-actions">
+          <a class="btn btn-primary" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/Python-Projects/Youtube%20Text%20Data%20Analytics/YouTube_Text_Analysis.ipynb" target="_blank" rel="noopener"><i class="fa-solid fa-book-open"></i> Open Jupyter Notebook</a>
+          <a class="btn btn-secondary" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/Python-Projects/Youtube%20Text%20Data%20Analytics" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Explore Folder on GitHub</a>
+        </div>
+        <div class="kpi-strip">
+        <div class="kpi-tile">
+          <div class="kpi-val">68.2%</div>
+          <div class="kpi-lbl">Positive Sentiment</div>
+          <div class="kpi-sub">19.5% neutral · 12.3% negative</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">+52%</div>
+          <div class="kpi-lbl">Median Views Lift</div>
+          <div class="kpi-sub">Exclamation (!) title effect</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">4.5–5.2%</div>
+          <div class="kpi-lbl">Top Like Rate</div>
+          <div class="kpi-sub">Music &amp; Comedy categories</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">320K+</div>
+          <div class="kpi-lbl">Median Views (!)</div>
+          <div class="kpi-sub">vs 210K standard punctuation</div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" style="padding-top:10px;">
+      <div class="container">
+        <div class="trio-grid">
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon amber"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <h3 class="ic-title">Business Problem</h3>
+          </div>
+          <ul class="clean-list">
+            <li>Raw comment totals mask whether audience reaction is praise or a PR crisis.</li><li>Teams lack empirical evidence on whether title punctuation lifts organic reach.</li><li>Sponsorship budgets often chase raw subscribers over true like-conversion rates.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon indigo"><i class="fa-solid fa-compass-drafting"></i></span>
+            <h3 class="ic-title">NLP Pipeline</h3>
+          </div>
+          <ul class="clean-list">
+            <li>TextBlob polarity scoring from -1.0 to +1.0 classifying Positive / Neutral / Negative.</li><li>Unicode emoji extraction quantifying non-verbal humor and warmth intensity.</li><li>Normalized like/comment-per-100-view ratios and title-syntax hypothesis tests.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon emerald"><i class="fa-solid fa-arrow-trend-up"></i></span>
+            <h3 class="ic-title">Strategic Takeaways</h3>
+          </div>
+          <ul class="clean-list">
+            <li>Negative share &gt;20% flags an immediate PR/product outlier vs 12.3% baseline.</li><li>Titles containing &#x27;!&#x27; earn 320K+ median views vs 210K (+52% viewership lift).</li><li>Target Music &amp; Comedy creators for favorability; Tech/News for active discussion.</li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Visual Telemetry</div>
+          <h2 class="sec-title">Charts &amp; Analytical Findings</h2>
+          <p class="sec-desc">Click any chart to open the full-resolution lightbox viewer (← / → arrows or Esc).</p>
+        </div>
+
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="Audience Sentiment Polarity (68.2% Positive)" data-lb-sub="87.7% of trending comment volume is non-negative (68.2% Positive, 19.5% Neutral, 12.3% Negative).">
+              <img src="./assets/sentiment_distribution.png" alt="Audience Sentiment Polarity (68.2% Positive)" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Finding 01</div>
+              <div class="chart-title">Audience Sentiment Polarity (68.2% Positive)</div>
+              <div class="chart-desc">87.7% of trending comment volume is non-negative (68.2% Positive, 19.5% Neutral, 12.3% Negative).</div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="Top Audience Reaction Emojis" data-lb-sub="Tears of Joy and Red Heart dominate visual sentiment, highlighting humor &amp; warmth engagement.">
+              <img src="./assets/emoji_frequency_chart.png" alt="Top Audience Reaction Emojis" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Finding 02</div>
+              <div class="chart-title">Top Audience Reaction Emojis</div>
+              <div class="chart-desc">Tears of Joy and Red Heart dominate visual sentiment, highlighting humor &amp; warmth engagement.</div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="Category Like-to-View Conversion" data-lb-sub="Music and Comedy lead with 4.5%–5.2% likes per 100 views, far outpacing News &amp; Politics.">
+              <img src="./assets/category_engagement_rates.png" alt="Category Like-to-View Conversion" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Finding 03</div>
+              <div class="chart-title">Category Like-to-View Conversion</div>
+              <div class="chart-desc">Music and Comedy lead with 4.5%–5.2% likes per 100 views, far outpacing News &amp; Politics.</div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="Exclamation Mark (!) Virality Effect" data-lb-sub="Exclamation titles achieve 320K+ median views vs 210K standard punctuation (+52% lift).">
+              <img src="./assets/punctuation_virality_impact.png" alt="Exclamation Mark (!) Virality Effect" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Finding 04</div>
+              <div class="chart-title">Exclamation Mark (!) Virality Effect</div>
+              <div class="chart-desc">Exclamation titles achieve 320K+ median views vs 210K standard punctuation (+52% lift).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Implementation Highlight</div>
+          <h2 class="sec-title">Core Logic Snippet</h2>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <div class="code-meta">
+              <span class="code-lang">Python · TextBlob &amp; Emoji</span>
+              <span>youtube_text_sentiment_analytics.py — Polarity Classification Pipeline</span>
+            </div>
+            <button class="copy-btn" type="button"><i class="fa-regular fa-copy"></i> Copy</button>
+          </div>
+          <pre><code>def analyze_comment_sentiments(comments_series: pd.Series) -&gt; pd.DataFrame:
+    results = []
+    for comment in comments_series.dropna():
+        text_str = str(comment)
+        polarity = TextBlob(text_str).sentiment.polarity
+        if polarity &gt; 0.1:
+            sentiment = &quot;Positive&quot;
+        elif polarity &lt; -0.1:
+            sentiment = &quot;Negative&quot;
+        else:
+            sentiment = &quot;Neutral&quot;
+        results.append({&quot;comment_text&quot;: text_str, &quot;polarity&quot;: polarity, &quot;sentiment&quot;: sentiment})
+    return pd.DataFrame(results)</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:12px;">
+          <div class="sec-kicker">Stack &amp; Resources</div>
+          <h2 class="sec-title">Project Files &amp; Tooling</h2>
+        </div>
+        <div class="chips-row" style="margin-bottom:10px;">
+          <a class="pill-tag" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/Python-Projects/Youtube%20Text%20Data%20Analytics/YouTube_Text_Analysis.ipynb" target="_blank" rel="noopener"><i class="fa-solid fa-book-open"></i> YouTube_Text_Analysis.ipynb</a>
+          <a class="pill-tag" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/Python-Projects/Youtube%20Text%20Data%20Analytics/youtube_text_sentiment_analytics.py" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i> youtube_text_sentiment_analytics.py</a>
+          <a class="pill-tag" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/Python-Projects/Youtube%20Text%20Data%20Analytics/README.md" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> README.md</a>
+        </div>
+        <div class="chips-row">
+          <span class="pill-tag">Python 3.10+</span>
+          <span class="pill-tag">TextBlob NLP</span>
+          <span class="pill-tag">Emoji Lexicon</span>
+          <span class="pill-tag">Pandas &amp; NumPy</span>
+          <span class="pill-tag">Matplotlib</span>
+          <span class="pill-tag">Seaborn</span>
+        </div>
+        <div class="note-banner"><i class="fa-solid fa-circle-info"></i><div>Raw comment CSV archives (~588 MB) are excluded via .gitignore to respect GitHub upload quotas; complete NLP pipeline, notebook, and rendered visual telemetry are included.</div></div>
+
+        <nav class="pager" aria-label="Project navigation">
+          <a class="pager-link" href="../../Python-Projects/S%26P%20Global%20Time%20Series%20Stock%20Market%20Data%20Analytics/">
+            <span class="pager-dir"><i class="fa-solid fa-arrow-left"></i> Previous Project</span>
+            <span class="pager-name">S&amp;P 500 Time-Series Risk Engine</span>
+          </a>
+          <a class="pager-link next" href="../../Python-Projects/IPL%20Data%20Analytics/">
+            <span class="pager-dir">Next Project <i class="fa-solid fa-arrow-right"></i></span>
+            <span class="pager-name">IPL Finisher &amp; Match Telemetry</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div><strong>Sachin</strong> · Commercial Analytics &amp; Business Intelligence Portfolio</div>
+      <div class="foot-links">
+        <a href="../../index.html"><i class="fa-solid fa-house"></i> Portfolio Home</a>
+        <a href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/Python-Projects/Youtube%20Text%20Data%20Analytics" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub Folder</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Chart preview">
+    <div class="lb-dialog">
+      <div class="lb-top">
+        <div>
+          <div class="lb-title" id="lbTitle">Chart Preview</div>
+          <div class="lb-sub" id="lbSub"></div>
+        </div>
+        <div class="lb-controls">
+          <button class="lb-btn" id="lbPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="lb-btn" id="lbNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+          <button class="lb-btn" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/case-study.js"></script>
+</body>
+</html>

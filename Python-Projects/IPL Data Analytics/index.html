@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPL Finisher &amp; Match Telemetry — Sachin Analytics Portfolio</title>
+  <meta name="description" content="Empirical study spanning 12+ IPL seasons (816 matches, 190,000+ deliveries) testing coin-toss win bias, tracking the tactical shift to chasing, and ranking elite overs 16–20 finishers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../../assets/case-study.css" />
+</head>
+<body data-accent="indigo">
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a class="back-link" href="../../index.html"><i class="fa-solid fa-arrow-left"></i> Portfolio</a>
+        <div class="crumb">Case Study / <strong>Python · IPL Telemetry</strong></div>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle light / dark theme" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/Python-Projects/IPL%20Data%20Analytics" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github"></i> View Code
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <div class="cs-kicker">Sports Analytics · 816 Matches · 190K+ Balls</div>
+        <h1 class="cs-title">IPL Match Strategy &amp; Death-Overs Finisher Telemetry</h1>
+        <p class="cs-lead">Empirical study spanning 12+ IPL seasons (816 matches, 190,000+ deliveries) testing coin-toss win bias, tracking the tactical shift to chasing, and ranking elite overs 16–20 finishers.</p>
+        <div class="cs-actions">
+          <a class="btn btn-primary" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/Python-Projects/IPL%20Data%20Analytics/IPL_Analysis.ipynb" target="_blank" rel="noopener"><i class="fa-solid fa-book-open"></i> Open Jupyter Notebook</a>
+          <a class="btn btn-secondary" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/Python-Projects/IPL%20Data%20Analytics" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Explore Folder on GitHub</a>
+        </div>
+        <div class="kpi-strip">
+        <div class="kpi-tile">
+          <div class="kpi-val">190K+</div>
+          <div class="kpi-lbl">Deliveries Analyzed</div>
+          <div class="kpi-sub">816 matches across 12+ seasons</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">51.2%</div>
+          <div class="kpi-lbl">Toss-to-Win Rate</div>
+          <div class="kpi-sub">Nearly a fair coin flip</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">232.4</div>
+          <div class="kpi-lbl">Top Death-Overs SR</div>
+          <div class="kpi-sub">AB de Villiers (min 400 balls)</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">80%+</div>
+          <div class="kpi-lbl">Field-First Post-2016</div>
+          <div class="kpi-sub">Tactical shift toward chasing</div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" style="padding-top:10px;">
+      <div class="container">
+        <div class="trio-grid">
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon amber"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <h3 class="ic-title">Strategic Questions</h3>
+          </div>
+          <ul class="clean-list">
+            <li>Does winning the coin toss meaningfully tilt match win probability?</li><li>Why did captains decisively stop batting first after 2015?</li><li>Who are the true high-volume death-overs (16–20) finishers for auction budgets?</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon indigo"><i class="fa-solid fa-compass-drafting"></i></span>
+            <h3 class="ic-title">Approach &amp; Methods</h3>
+          </div>
+          <ul class="clean-list">
+            <li>Normalizes franchise rebrands (e.g., Delhi Daredevils → Capitals) across 13 editions.</li><li>Computes conditional win rate P(Match Win | Toss Win) and annual field/bat split.</li><li>Applies minimum volume thresholds (≥400 balls in overs 16–20) to remove noise.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon emerald"><i class="fa-solid fa-arrow-trend-up"></i></span>
+            <h3 class="ic-title">Tactical Takeaways</h3>
+          </div>
+          <ul class="clean-list">
+            <li>Toss win conversion sits at just 51.2% — middle-overs execution outweighs luck.</li><li>Core squad continuity drives Mumbai Indians (120 wins) &amp; CSK (106 wins) dominance.</li><li>Auctions should value death-overs SR: AB de Villiers (232.4), Russell (205.8), Pollard (181.3).</li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Visual Telemetry</div>
+          <h2 class="sec-title">Charts &amp; Analytical Findings</h2>
+          <p class="sec-desc">Click any chart to open the full-resolution lightbox viewer (← / → arrows or Esc).</p>
+        </div>
+
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="Elite Death-Overs (16–20) Strike Rates" data-lb-sub="AB de Villiers dominates at 232.4 SR ahead of Andre Russell (205.8) and Kieron Pollard (181.3) (min 400 balls).">
+              <img src="./assets/death_overs_strike_rates.png" alt="Elite Death-Overs (16–20) Strike Rates" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Finding 01</div>
+              <div class="chart-title">Elite Death-Overs (16–20) Strike Rates</div>
+              <div class="chart-desc">AB de Villiers dominates at 232.4 SR ahead of Andre Russell (205.8) and Kieron Pollard (181.3) (min 400 balls).</div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="Coin Toss Reality Check — 51.2% Conversion" data-lb-sub="Winning the toss yields a virtual coin flip (51.2% win rate), debunking heavy toss-outcome myths.">
+              <img src="./assets/toss_vs_match_win_rate.png" alt="Coin Toss Reality Check — 51.2% Conversion" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Finding 02</div>
+              <div class="chart-title">Coin Toss Reality Check — 51.2% Conversion</div>
+              <div class="chart-desc">Winning the toss yields a virtual coin flip (51.2% win rate), debunking heavy toss-outcome myths.</div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="Tactical Shift Toward Chasing (80%+)" data-lb-sub="From 2016 onward, over 80% of toss winners choose to field first due to dew and target clarity.">
+              <img src="./assets/toss_decision_trends.png" alt="Tactical Shift Toward Chasing (80%+)" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Finding 03</div>
+              <div class="chart-title">Tactical Shift Toward Chasing (80%+)</div>
+              <div class="chart-desc">From 2016 onward, over 80% of toss winners choose to field first due to dew and target clarity.</div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="All-Time Franchise Dominance" data-lb-sub="Mumbai Indians (120 wins) and Chennai Super Kings (106 wins) lead historical victories via squad continuity.">
+              <img src="./assets/franchise_championship_wins.png" alt="All-Time Franchise Dominance" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Finding 04</div>
+              <div class="chart-title">All-Time Franchise Dominance</div>
+              <div class="chart-desc">Mumbai Indians (120 wins) and Chennai Super Kings (106 wins) lead historical victories via squad continuity.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Implementation Highlight</div>
+          <h2 class="sec-title">Core Logic Snippet</h2>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <div class="code-meta">
+              <span class="code-lang">Python · Pandas</span>
+              <span>ipl_match_performance_analytics.py — Death-Overs Efficiency Engine</span>
+            </div>
+            <button class="copy-btn" type="button"><i class="fa-regular fa-copy"></i> Copy</button>
+          </div>
+          <pre><code>def calculate_death_overs_efficiency(ball_by_ball_df: pd.DataFrame, min_balls: int = 300) -&gt; pd.DataFrame:
+    death_overs = ball_by_ball_df[ball_by_ball_df[&quot;over&quot;] &gt;= 15].copy()
+    death_overs[&quot;is_boundary&quot;] = death_overs[&quot;batsman_runs&quot;].isin([4, 6]).astype(int)
+
+    stats = death_overs.groupby(&quot;batsman&quot;).agg(
+        Total_Runs=(&quot;batsman_runs&quot;, &quot;sum&quot;),
+        Total_Balls=(&quot;ball&quot;, &quot;count&quot;),
+        Boundaries_Hit=(&quot;is_boundary&quot;, &quot;sum&quot;)
+    ).reset_index()
+
+    stats = stats[stats[&quot;Total_Balls&quot;] &gt;= min_balls].copy()
+    stats[&quot;Strike_Rate&quot;] = (stats[&quot;Total_Runs&quot;] / stats[&quot;Total_Balls&quot;]) * 100
+    stats[&quot;Boundary_Pct&quot;] = (stats[&quot;Boundaries_Hit&quot;] / stats[&quot;Total_Balls&quot;]) * 100
+    return stats.sort_values(by=&quot;Strike_Rate&quot;, ascending=False).reset_index(drop=True)</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:12px;">
+          <div class="sec-kicker">Stack &amp; Resources</div>
+          <h2 class="sec-title">Project Files &amp; Tooling</h2>
+        </div>
+        <div class="chips-row" style="margin-bottom:10px;">
+          <a class="pill-tag" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/Python-Projects/IPL%20Data%20Analytics/IPL_Analysis.ipynb" target="_blank" rel="noopener"><i class="fa-solid fa-book-open"></i> IPL_Analysis.ipynb</a>
+          <a class="pill-tag" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/Python-Projects/IPL%20Data%20Analytics/ipl_match_performance_analytics.py" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i> ipl_match_performance_analytics.py</a>
+          <a class="pill-tag" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/Python-Projects/IPL%20Data%20Analytics/README.md" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> README.md</a>
+        </div>
+        <div class="chips-row">
+          <span class="pill-tag">Python 3.10+</span>
+          <span class="pill-tag">Pandas &amp; NumPy</span>
+          <span class="pill-tag">Phase Splits</span>
+          <span class="pill-tag">Probability</span>
+          <span class="pill-tag">Matplotlib</span>
+          <span class="pill-tag">Seaborn</span>
+        </div>
+        <div class="note-banner"><i class="fa-solid fa-circle-info"></i><div>Raw match and ball-by-ball CSV files (~26 MB) are excluded via .gitignore; reproducible scripts, notebook, and rendered charts remain fully available.</div></div>
+
+        <nav class="pager" aria-label="Project navigation">
+          <a class="pager-link" href="../../Python-Projects/Youtube%20Text%20Data%20Analytics/">
+            <span class="pager-dir"><i class="fa-solid fa-arrow-left"></i> Previous Project</span>
+            <span class="pager-name">YouTube Sentiment NLP Engine</span>
+          </a>
+          <a class="pager-link next" href="../../Sales-Analytics-Projects/">
+            <span class="pager-dir">Next Project <i class="fa-solid fa-arrow-right"></i></span>
+            <span class="pager-name">Sales Analytics Dashboard</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div><strong>Sachin</strong> · Commercial Analytics &amp; Business Intelligence Portfolio</div>
+      <div class="foot-links">
+        <a href="../../index.html"><i class="fa-solid fa-house"></i> Portfolio Home</a>
+        <a href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/Python-Projects/IPL%20Data%20Analytics" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub Folder</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Chart preview">
+    <div class="lb-dialog">
+      <div class="lb-top">
+        <div>
+          <div class="lb-title" id="lbTitle">Chart Preview</div>
+          <div class="lb-sub" id="lbSub"></div>
+        </div>
+        <div class="lb-controls">
+          <button class="lb-btn" id="lbPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="lb-btn" id="lbNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+          <button class="lb-btn" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/case-study.js"></script>
+</body>
+</html>

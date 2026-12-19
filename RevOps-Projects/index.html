@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RevOps Pipeline Health — Sachin Analytics Portfolio</title>
+  <meta name="description" content="Executive revenue operations dashboard built to eliminate late-stage deal slippage, spotlight stuck funnel stages, benchmark ACV concentration against the $35K target, and surface orphaned pipeline." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/case-study.css" />
+</head>
+<body data-accent="indigo">
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a class="back-link" href="../index.html"><i class="fa-solid fa-arrow-left"></i> Portfolio</a>
+        <div class="crumb">Case Study / <strong>RevOps Projects</strong></div>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle light / dark theme" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/RevOps-Projects" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github"></i> View Code
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <div class="cs-kicker">Live Interactive Dashboard · Revenue Operations</div>
+        <h1 class="cs-title">RevOps Pipeline Health &amp; Risk Command Center</h1>
+        <p class="cs-lead">Executive revenue operations dashboard built to eliminate late-stage deal slippage, spotlight stuck funnel stages, benchmark ACV concentration against the $35K target, and surface orphaned pipeline.</p>
+        <div class="cs-actions">
+          <a class="btn btn-primary" href="./RevOps_Pipeline_Health_Dashboard.html"><i class="fa-solid fa-rocket"></i> Launch Live Dashboard</a>
+          <a class="btn btn-secondary" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/RevOps-Projects" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Explore Folder on GitHub</a>
+        </div>
+        <div class="kpi-strip">
+        <div class="kpi-tile">
+          <div class="kpi-val">+15%</div>
+          <div class="kpi-lbl">ARR Expansion</div>
+          <div class="kpi-sub">Focus shifted to high-ACV deals</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">+30%</div>
+          <div class="kpi-lbl">Decision Velocity</div>
+          <div class="kpi-sub">Automated KPI governance</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">7</div>
+          <div class="kpi-lbl">Interactive Modules</div>
+          <div class="kpi-sub">Executive to intervention triage</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">1.6M+</div>
+          <div class="kpi-lbl">Backed SQL Records</div>
+          <div class="kpi-sub">6 interconnected SF objects</div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" style="padding-top:10px;">
+      <div class="container">
+        <div class="trio-grid">
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon amber"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <h3 class="ic-title">Business Problem</h3>
+          </div>
+          <ul class="clean-list">
+            <li>Static monthly CRM snapshots triggered surprise late-stage slippage and forecast misses.</li><li>Deals stalled in technical evaluation and proposal stages without automated alerts.</li><li>45%+ of pursued deals sat below the $35K average ACV benchmark, diluting AE focus.</li><li>8% of active pipeline deals remained unassigned during territory transitions.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon indigo"><i class="fa-solid fa-compass-drafting"></i></span>
+            <h3 class="ic-title">Decision Framework</h3>
+          </div>
+          <ul class="clean-list">
+            <li>Multi-factor Pipeline Health Index: Healthy, Moderate Risk, and Critical Intervention.</li><li>Evaluates stage dwell time, 1.5× stuck flag, ACV vs. $35K benchmark, and Prime tier.</li><li>Compares unweighted ACV against probability-adjusted healthy ACV for risk exposure.</li><li>Translates scoring directly into daily manager 1-on-1 intervention triage.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon emerald"><i class="fa-solid fa-arrow-trend-up"></i></span>
+            <h3 class="ic-title">Business Impact</h3>
+          </div>
+          <ul class="clean-list">
+            <li>+15% ARR expansion by reallocating seller effort to high-ACV, high-probability deals.</li><li>30% faster C-suite decision velocity replacing manual spreadsheet reconciliations.</li><li>Zero opportunity leakage via immediate visibility into orphaned accounts.</li><li>Powered directly by the PostgreSQL Salesforce CRM Pipeline Health Scoring suite.</li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Architecture</div>
+          <h2 class="sec-title">7-Module Architecture</h2>
+          <p class="sec-desc">Executive command center covering health banding, dwell bottlenecks, and account intervention.</p>
+        </div>
+        <div class="module-list">
+        <div class="mod-tile">
+          <div class="mod-idx">Module 01</div>
+          <div class="mod-name">Executive KPI Summary</div>
+          <div class="mod-desc">Open deals, Win Rate %, Total Pipeline ACV, Healthy ACV, and Revenue at Risk.</div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-idx">Module 02</div>
+          <div class="mod-name">Health Banding Engine</div>
+          <div class="mod-desc">Isolates deals requiring immediate sales engineering or executive escalation.</div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-idx">Module 03</div>
+          <div class="mod-name">Stuck Stage Diagnostics</div>
+          <div class="mod-desc">Pinpoints exact friction stages (e.g., Legal / Security) driving cycle delays.</div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-idx">Module 04</div>
+          <div class="mod-name">ACV Distribution Benchmarks</div>
+          <div class="mod-desc">Evaluates pipeline skewness against the $35K average ACV threshold.</div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-idx">Module 05</div>
+          <div class="mod-name">Prime vs. Non-Prime</div>
+          <div class="mod-desc">Cross-cuts conversion probability by account tier to prioritize pre-sales support.</div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-idx">Module 06</div>
+          <div class="mod-name">Lead Source Attribution</div>
+          <div class="mod-desc">Compares win rates across Inbound, Outbound SDR, Partner, and Organic channels.</div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-idx">Module 07</div>
+          <div class="mod-name">Intervention Priority Matrix</div>
+          <div class="mod-desc">Ranks target accounts by urgency, deal size, and recommended remedial action.</div>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Database Backing</div>
+          <h2 class="sec-title">PostgreSQL Salesforce CRM Engine (1.6M+ Records)</h2>
+        </div>
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="cs-table">
+              <thead><tr><th>Object</th><th>Volume</th><th>Dashboard Role</th></tr></thead>
+              <tbody>
+            <tr><td><code>sf_presales_data</code></td><td><strong>180,000</strong></td><td>Technical PoCs, security RFPs & SLA resolution audits</td></tr>
+            <tr><td><code>sf_account</code></td><td><strong>156,034</strong></td><td>Enterprise brands (Nike, Adidas, Microsoft, Walmart, Spotify)</td></tr>
+            <tr><td><code>sf_opportunity</code></td><td><strong>345,005</strong></td><td>Multi-opportunity portfolio ARR concentration</td></tr>
+            <tr><td><code>sf_user</code></td><td><strong>3,782</strong></td><td>AE → Sales Manager → Regional VP → SVP / CRO hierarchy</td></tr>
+            <tr><td><code>sf_opportunity_field_history</code></td><td><strong>608,997</strong></td><td>Stage dwell-time math & stuck-deal alert trail</td></tr>
+            <tr><td><code>sf_contact</code></td><td><strong>312,450</strong></td><td>Executive champions & economic buyers</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:12px;">
+          <div class="sec-kicker">Stack &amp; Resources</div>
+          <h2 class="sec-title">Project Files &amp; Tooling</h2>
+        </div>
+        <div class="chips-row" style="margin-bottom:10px;">
+          <a class="pill-tag" href="./RevOps_Pipeline_Health_Dashboard.html"><i class="fa-solid fa-globe"></i> RevOps_Pipeline_Health_Dashboard.html</a>
+          <a class="pill-tag" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/RevOps-Projects/README.md" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> README.md</a>
+          <a class="pill-tag" href="../SQL-Projects/Salesforce-Pipeline-Health-Scoring/"><i class="fa-solid fa-database"></i> Salesforce SQL Suite →</a>
+        </div>
+        <div class="chips-row">
+          <span class="pill-tag">Salesforce CRM</span>
+          <span class="pill-tag">Power BI / DAX</span>
+          <span class="pill-tag">PostgreSQL</span>
+          <span class="pill-tag">HTML / CSS / JS</span>
+          <span class="pill-tag">Chart.js</span>
+          <span class="pill-tag">RevOps Governance</span>
+        </div>
+        
+
+        <nav class="pager" aria-label="Project navigation">
+          <a class="pager-link" href="../Sales-Analytics-Projects/">
+            <span class="pager-dir"><i class="fa-solid fa-arrow-left"></i> Previous Project</span>
+            <span class="pager-name">Sales Analytics Dashboard</span>
+          </a>
+          <a class="pager-link next" href="../Commercial-Analytics-Projects/">
+            <span class="pager-dir">Next Project <i class="fa-solid fa-arrow-right"></i></span>
+            <span class="pager-name">Utilization &amp; Efficiency Tracker</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div><strong>Sachin</strong> · Commercial Analytics &amp; Business Intelligence Portfolio</div>
+      <div class="foot-links">
+        <a href="../index.html"><i class="fa-solid fa-house"></i> Portfolio Home</a>
+        <a href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/RevOps-Projects" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub Folder</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Chart preview">
+    <div class="lb-dialog">
+      <div class="lb-top">
+        <div>
+          <div class="lb-title" id="lbTitle">Chart Preview</div>
+          <div class="lb-sub" id="lbSub"></div>
+        </div>
+        <div class="lb-controls">
+          <button class="lb-btn" id="lbPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="lb-btn" id="lbNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+          <button class="lb-btn" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/case-study.js"></script>
+</body>
+</html>

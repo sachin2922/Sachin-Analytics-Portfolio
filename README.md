@@ -7,7 +7,7 @@
 </p>
 
 > **Transforming raw operational noise into predictable revenue and executive clarity.**  
-Welcome to my **Commercial Analytics & Business Intelligence** portfolio. Backed by 4+ years of cross-regional experience across EMEA & APAC, this repository showcases production-grade data modeling, automated ETL pipelines, predictive revenue forecasting, and interactive decision suites engineered to eliminate operational bottlenecks and drive measurable business growth.
+Welcome to my **Commercial Analytics & Business Intelligence** portfolio. Backed by 4+ years of cross-regional experience across AMER, EMEA & APAC, this repository showcases production-grade data modeling, automated ETL pipelines, predictive revenue forecasting, and interactive decision suites engineered to eliminate operational bottlenecks and drive measurable business growth.
 
 The portfolio is structured into five specialized domain repositories below:
 

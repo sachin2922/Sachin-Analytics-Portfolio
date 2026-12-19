@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salesforce CRM Pipeline Scoring (SQL) — Sachin Analytics Portfolio</title>
+  <meta name="description" content="Production-grade PostgreSQL relational suite modeling 1,606,268 records across 6 core Salesforce CRM objects — powering stage dwell audits, 0–100 health scoring, multi-deal account rollups, and the Live RevOps Dashboard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../../assets/case-study.css" />
+</head>
+<body data-accent="teal">
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a class="back-link" href="../../index.html"><i class="fa-solid fa-arrow-left"></i> Portfolio</a>
+        <div class="crumb">Case Study / <strong>SQL · Salesforce CRM</strong></div>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle light / dark theme" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/SQL-Projects/Salesforce-Pipeline-Health-Scoring" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github"></i> View Code
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <div class="cs-kicker">PostgreSQL Case Study · 1.6M+ Relational Rows</div>
+        <h1 class="cs-title">Enterprise Salesforce CRM Pipeline Health Scoring</h1>
+        <p class="cs-lead">Production-grade PostgreSQL relational suite modeling 1,606,268 records across 6 core Salesforce CRM objects — powering stage dwell audits, 0–100 health scoring, multi-deal account rollups, and the Live RevOps Dashboard.</p>
+        <div class="cs-actions">
+          <a class="btn btn-primary" href="../../RevOps-Projects/RevOps_Pipeline_Health_Dashboard.html"><i class="fa-solid fa-rocket"></i> Open Linked RevOps Dashboard</a>
+          <a class="btn btn-secondary" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/SQL-Projects/Salesforce-Pipeline-Health-Scoring" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Explore Folder on GitHub</a>
+        </div>
+        <div class="kpi-strip">
+        <div class="kpi-tile">
+          <div class="kpi-val">1.6M+</div>
+          <div class="kpi-lbl">Relational Rows</div>
+          <div class="kpi-sub">Across 6 Salesforce CRM objects</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">27.7%</div>
+          <div class="kpi-lbl">Critical Risk Band</div>
+          <div class="kpi-sub">$3.43M ARR exposed ($12.4M ACV)</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">1.71×</div>
+          <div class="kpi-lbl">Proposal Dwell Ratio</div>
+          <div class="kpi-sub">34.2d actual vs 20d SLA</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">46.4%</div>
+          <div class="kpi-lbl">Fast-Track Win Rate</div>
+          <div class="kpi-sub">vs 14.1% when ticket &gt;96h</div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" style="padding-top:10px;">
+      <div class="container">
+        <div class="trio-grid">
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon amber"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <h3 class="ic-title">Business Problem</h3>
+          </div>
+          <ul class="clean-list">
+            <li>Silent mid-funnel stalls in Needs Analysis and Proposal push close dates across quarters.</li><li>Pre-sales PoCs and security RFPs back up without visibility into deal cycle impact.</li><li>Strategic accounts (Nike, Adidas, Microsoft) carry 5–8 concurrent deals at risk together.</li><li>Optimistic AE forecasts leave Managers, VPs, and CROs blind to coverage gaps.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon indigo"><i class="fa-solid fa-compass-drafting"></i></span>
+            <h3 class="ic-title">PostgreSQL Architecture</h3>
+          </div>
+          <ul class="clean-list">
+            <li>6 normalized CRM objects enforcing PK/FK integrity and self-referencing user hierarchy.</li><li>Composite B-Tree indexes and modular CTEs avoiding correlated scalar subqueries.</li><li>Vectorized 0–100 composite health score combining dwell ratio, ACV, and owner flags.</li><li>Pre-sales SLA join tying 180K engineering tickets directly to conversion velocity.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon emerald"><i class="fa-solid fa-arrow-trend-up"></i></span>
+            <h3 class="ic-title">Strategic Findings</h3>
+          </div>
+          <ul class="clean-list">
+            <li>Proposal / Quote lingers 34.2d vs 20d SLA (+71%); Needs Analysis 44.5d vs 30d (+48%).</li><li>68% of friction in mid-funnel stages traces to backlogged PoC &amp; Security tickets.</li><li>Fast-track (&lt;24h) ticket resolution closes in 38.5d at 46.4% win rate (vs 89.4d / 14.1%).</li><li>Directly feeds the interactive RevOps Pipeline Health Dashboard.</li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Visual Telemetry</div>
+          <h2 class="sec-title">Charts &amp; Analytical Findings</h2>
+          <p class="sec-desc">Click any chart to open the full-resolution lightbox viewer (← / → arrows or Esc).</p>
+        </div>
+        <div class="chart-featured">
+          <div class="chart-frame" data-lb="1" data-lb-title="Salesforce CRM Relational Schema ERD (1.6M+ Rows)" data-lb-sub="Entity-relationship blueprint connecting Pre-Sales Tickets, Accounts, Contacts, Multi-Opportunity Deals, Field History, and Internal User Hierarchy.">
+            <img src="./assets/erd_salesforce_relational_schema.png" alt="Salesforce CRM Relational Schema ERD (1.6M+ Rows)" loading="lazy" />
+            <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Full View</span>
+          </div>
+          <div class="chart-caption">
+            <div class="chart-num">Architecture · 6 Objects</div>
+            <div class="chart-title">Salesforce CRM Relational Schema ERD (1.6M+ Rows)</div>
+            <div class="chart-desc">Entity-relationship blueprint connecting Pre-Sales Tickets, Accounts, Contacts, Multi-Opportunity Deals, Field History, and Internal User Hierarchy.</div>
+          </div>
+        </div>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="Pipeline Health Band &amp; Multi-Opp Concentration" data-lb-sub="27.7% of 345,005 opportunities sit in Critical Intervention ($3.43M at risk); Nike (7 deals) and Walmart (6) lead exposure.">
+              <img src="./assets/pipeline_health_distribution.png" alt="Pipeline Health Band &amp; Multi-Opp Concentration" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Telemetry 01</div>
+              <div class="chart-title">Pipeline Health Band &amp; Multi-Opp Concentration</div>
+              <div class="chart-desc">27.7% of 345,005 opportunities sit in Critical Intervention ($3.43M at risk); Nike (7 deals) and Walmart (6) lead exposure.</div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="Stage Dwell-Time SLA Bottlenecks" data-lb-sub="Proposal / Price Quote (34.2d vs 20d SLA) and Needs Analysis (44.5d vs 30d) drive systemic mid-funnel delays.">
+              <img src="./assets/stage_dwell_time_bottlenecks.png" alt="Stage Dwell-Time SLA Bottlenecks" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Telemetry 02</div>
+              <div class="chart-title">Stage Dwell-Time SLA Bottlenecks</div>
+              <div class="chart-desc">Proposal / Price Quote (34.2d vs 20d SLA) and Needs Analysis (44.5d vs 30d) drive systemic mid-funnel delays.</div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="Management Hierarchy Quota Attainment" data-lb-sub="Sarah Jenkins (113.5%) and David Kim (109.0%) top attainment across 3,782 modeled employees rolling into VP regions.">
+              <img src="./assets/rep_quota_performance_leaderboard.png" alt="Management Hierarchy Quota Attainment" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Telemetry 03</div>
+              <div class="chart-title">Management Hierarchy Quota Attainment</div>
+              <div class="chart-desc">Sarah Jenkins (113.5%) and David Kim (109.0%) top attainment across 3,782 modeled employees rolling into VP regions.</div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="Pre-Sales Ticket SLA vs. Win Rate Velocity" data-lb-sub="Tickets resolved in &lt;24h yield a 46.4% win rate in 38.5 days vs 14.1% win rate in 89.4 days when SLA breaches &gt;96h.">
+              <img src="./assets/lead_source_conversion_funnel.png" alt="Pre-Sales Ticket SLA vs. Win Rate Velocity" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Telemetry 04</div>
+              <div class="chart-title">Pre-Sales Ticket SLA vs. Win Rate Velocity</div>
+              <div class="chart-desc">Tickets resolved in &lt;24h yield a 46.4% win rate in 38.5 days vs 14.1% win rate in 89.4 days when SLA breaches &gt;96h.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Schema Volumes</div>
+          <h2 class="sec-title">6 Core Salesforce CRM Tables (1,606,268 Rows)</h2>
+        </div>
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="cs-table">
+              <thead><tr><th>Salesforce Object</th><th>Table Name</th><th>Rows</th><th>Role</th></tr></thead>
+              <tbody>
+            <tr><td><strong>Pre-Sales Tickets</strong></td><td><code>sf_presales_data</code></td><td><strong>180,000</strong></td><td>Technical PoCs, Security RFPs & SLA breach flags</td></tr>
+            <tr><td><strong>Accounts</strong></td><td><code>sf_account</code></td><td><strong>156,034</strong></td><td>Real brands (Nike, Adidas, Microsoft, Walmart, Spotify)</td></tr>
+            <tr><td><strong>Contacts</strong></td><td><code>sf_contact</code></td><td><strong>312,450</strong></td><td>Economic buyers, evaluators & executive champions</td></tr>
+            <tr><td><strong>Opportunities</strong></td><td><code>sf_opportunity</code></td><td><strong>345,005</strong></td><td>Multi-opportunity (1:N Account) deals, stages & ACV</td></tr>
+            <tr><td><strong>Opp Field History</strong></td><td><code>sf_opportunity_field_history</code></td><td><strong>608,997</strong></td><td>Stage transition, ACV & close-date push audit log</td></tr>
+            <tr><td><strong>Internal Users</strong></td><td><code>sf_user</code></td><td><strong>3,782</strong></td><td>Self-referencing AE → Manager → VP → SVP hierarchy</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Implementation Highlight</div>
+          <h2 class="sec-title">Core Logic Snippet</h2>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <div class="code-meta">
+              <span class="code-lang">SQL · PostgreSQL</span>
+              <span>pipeline_health_scoring_ctes.sql — Stage Dwell SLA &amp; Stuck Deal Audit</span>
+            </div>
+            <button class="copy-btn" type="button"><i class="fa-regular fa-copy"></i> Copy</button>
+          </div>
+          <pre><code>WITH Stage_SLA_Benchmarks AS (
+    SELECT &#x27;Prospecting&#x27; AS stage_name, 14.0 AS sla_days UNION ALL
+    SELECT &#x27;Qualification&#x27;, 21.0 UNION ALL
+    SELECT &#x27;Needs Analysis&#x27;, 30.0 UNION ALL
+    SELECT &#x27;Value Proposition&#x27;, 25.0 UNION ALL
+    SELECT &#x27;Proposal / Quote&#x27;, 20.0 UNION ALL
+    SELECT &#x27;Negotiation / Review&#x27;, 15.0
+),
+Active_Pipeline_Dwell AS (
+    SELECT
+        o.opportunity_id, o.stage_name, o.acv_amount,
+        (CURRENT_DATE - o.stage_entry_date) AS days_in_current_stage,
+        b.sla_days,
+        ROUND((CURRENT_DATE - o.stage_entry_date)::NUMERIC / NULLIF(b.sla_days, 0), 2) AS dwell_ratio
+    FROM sf_opportunity o
+    INNER JOIN Stage_SLA_Benchmarks b ON o.stage_name = b.stage_name
+    WHERE o.is_closed = 0
+)
+SELECT
+    stage_name,
+    COUNT(opportunity_id) AS open_deals_count,
+    ROUND(SUM(acv_amount), 2) AS total_stage_acv,
+    ROUND(AVG(days_in_current_stage), 1) AS avg_actual_dwell_days,
+    ROUND(AVG(dwell_ratio), 2) AS avg_dwell_ratio,
+    SUM(CASE WHEN dwell_ratio &gt; 1.50 THEN 1 ELSE 0 END) AS stuck_deals_count
+FROM Active_Pipeline_Dwell
+GROUP BY stage_name
+ORDER BY avg_dwell_ratio DESC;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:12px;">
+          <div class="sec-kicker">Stack &amp; Resources</div>
+          <h2 class="sec-title">Project Files &amp; Tooling</h2>
+        </div>
+        <div class="chips-row" style="margin-bottom:10px;">
+          <a class="pill-tag" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/SQL-Projects/Salesforce-Pipeline-Health-Scoring/pipeline_health_scoring_ctes.sql" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i> pipeline_health_scoring_ctes.sql</a>
+          <a class="pill-tag" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/SQL-Projects/Salesforce-Pipeline-Health-Scoring/generate_visuals.py" target="_blank" rel="noopener"><i class="fa-solid fa-chart-pie"></i> generate_visuals.py</a>
+          <a class="pill-tag" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/SQL-Projects/Salesforce-Pipeline-Health-Scoring/README.md" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> README.md</a>
+        </div>
+        <div class="chips-row">
+          <span class="pill-tag">PostgreSQL</span>
+          <span class="pill-tag">CTE Architecture</span>
+          <span class="pill-tag">Window Functions</span>
+          <span class="pill-tag">Self-Join Hierarchy</span>
+          <span class="pill-tag">Composite Indexing</span>
+          <span class="pill-tag">Salesforce CRM</span>
+        </div>
+        
+
+        <nav class="pager" aria-label="Project navigation">
+          <a class="pager-link" href="../../Commercial-Analytics-Projects/">
+            <span class="pager-dir"><i class="fa-solid fa-arrow-left"></i> Previous Project</span>
+            <span class="pager-name">Utilization &amp; Efficiency Tracker</span>
+          </a>
+          <a class="pager-link next" href="../../SQL-Projects/Supermart-Commercial-Retail-Analytics/">
+            <span class="pager-dir">Next Project <i class="fa-solid fa-arrow-right"></i></span>
+            <span class="pager-name">Supermart Retail P&amp;L Analytics (SQL)</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div><strong>Sachin</strong> · Commercial Analytics &amp; Business Intelligence Portfolio</div>
+      <div class="foot-links">
+        <a href="../../index.html"><i class="fa-solid fa-house"></i> Portfolio Home</a>
+        <a href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/SQL-Projects/Salesforce-Pipeline-Health-Scoring" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub Folder</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Chart preview">
+    <div class="lb-dialog">
+      <div class="lb-top">
+        <div>
+          <div class="lb-title" id="lbTitle">Chart Preview</div>
+          <div class="lb-sub" id="lbSub"></div>
+        </div>
+        <div class="lb-controls">
+          <button class="lb-btn" id="lbPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="lb-btn" id="lbNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+          <button class="lb-btn" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/case-study.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supermart Retail P&amp;L Analytics (SQL) — Sachin Analytics Portfolio</title>
+  <meta name="description" content="End-to-end PostgreSQL retail P&amp;L investigation across 9,994 transactions ($2.3M sales) establishing exact discount loss thresholds, Furniture margin bleed diagnostics, and VIP LTV tiers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../../assets/case-study.css" />
+</head>
+<body data-accent="teal">
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a class="back-link" href="../../index.html"><i class="fa-solid fa-arrow-left"></i> Portfolio</a>
+        <div class="crumb">Case Study / <strong>SQL · Supermart P&amp;L</strong></div>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle light / dark theme" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/SQL-Projects/Supermart-Commercial-Retail-Analytics" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github"></i> View Code
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <div class="cs-kicker">PostgreSQL Case Study · Star Schema &amp; Pricing</div>
+        <h1 class="cs-title">Supermart Commercial Retail Analytics &amp; Customer Intelligence</h1>
+        <p class="cs-lead">End-to-end PostgreSQL retail P&amp;L investigation across 9,994 transactions ($2.3M sales) establishing exact discount loss thresholds, Furniture margin bleed diagnostics, and VIP LTV tiers.</p>
+        <div class="cs-actions">
+          <a class="btn btn-primary" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/SQL-Projects/Supermart-Commercial-Retail-Analytics/supermart_retail_analytics.sql" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i> View SQL Script on GitHub</a>
+          <a class="btn btn-secondary" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/SQL-Projects/Supermart-Commercial-Retail-Analytics" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Explore Folder on GitHub</a>
+        </div>
+        <div class="kpi-strip">
+        <div class="kpi-tile">
+          <div class="kpi-val">$2.3M</div>
+          <div class="kpi-lbl">Top-Line Revenue</div>
+          <div class="kpi-sub">9,994 order lines · 793 customers</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">-119.2%</div>
+          <div class="kpi-lbl">Discount Cliff Loss</div>
+          <div class="kpi-sub">Realized margin over 50% off</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">2.49%</div>
+          <div class="kpi-lbl">Furniture Margin</div>
+          <div class="kpi-sub">vs ~17% Tech &amp; Office Supplies</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">48%</div>
+          <div class="kpi-lbl">VIP Profit Share</div>
+          <div class="kpi-sub">Top Tier 1 Champions protected</div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" style="padding-top:10px;">
+      <div class="container">
+        <div class="trio-grid">
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon amber"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <h3 class="ic-title">Business Problem</h3>
+          </div>
+          <ul class="clean-list">
+            <li>Heavy promotional discounts (30–80%) eroded profits faster than volume grew.</li><li>Furniture generated 32% of sales ($742K) yet barely broke even at 2.49% margin.</li><li>Acquisition spend treated every account equally instead of prioritizing VIP profit drivers.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon indigo"><i class="fa-solid fa-compass-drafting"></i></span>
+            <h3 class="ic-title">PostgreSQL Star Schema</h3>
+          </div>
+          <ul class="clean-list">
+            <li>DIM_CUSTOMER (793), DIM_PRODUCT (1,862), and FACT_SALES (9,994) order-line grain.</li><li>Composite B-Tree indexes on customer_id, product_id, and order_date.</li><li>NTILE(4), DENSE_RANK(), CTEs, and NULLIF division-by-zero protection throughout.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon emerald"><i class="fa-solid fa-arrow-trend-up"></i></span>
+            <h3 class="ic-title">Commercial Impact</h3>
+          </div>
+          <ul class="clean-list">
+            <li>Capping Furniture discounts at 15% salvages ~$85K in annual net margin.</li><li>Reallocated 60% of campaign budget toward high-margin Technology &amp; Office Supplies.</li><li>Dedicated VIP terms assigned to Tier 1 Enterprise Champions driving 48% of profit.</li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Visual Telemetry</div>
+          <h2 class="sec-title">Charts &amp; Analytical Findings</h2>
+          <p class="sec-desc">Click any chart to open the full-resolution lightbox viewer (← / → arrows or Esc).</p>
+        </div>
+        <div class="chart-featured">
+          <div class="chart-frame" data-lb="1" data-lb-title="Supermart Relational Star Schema ERD" data-lb-sub="Clean dimensional model separating Customer (793) and Product (1,862) dimensions from grain-level FACT_SALES transactions (9,994).">
+            <img src="./assets/erd_star_schema.png" alt="Supermart Relational Star Schema ERD" loading="lazy" />
+            <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Full View</span>
+          </div>
+          <div class="chart-caption">
+            <div class="chart-num">Architecture · Star Schema</div>
+            <div class="chart-title">Supermart Relational Star Schema ERD</div>
+            <div class="chart-desc">Clean dimensional model separating Customer (793) and Product (1,862) dimensions from grain-level FACT_SALES transactions (9,994).</div>
+          </div>
+        </div>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="The Discounting Trap (&gt;20% Margin Collapse)" data-lb-sub="Full-price orders earn +29.5% margin (+$66.76/order); above 20% discount, margins flip negative from -10.1% down to -119.2%.">
+              <img src="./assets/discount_vs_profit_decay.png" alt="The Discounting Trap (&gt;20% Margin Collapse)" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Finding 01</div>
+              <div class="chart-title">The Discounting Trap (&gt;20% Margin Collapse)</div>
+              <div class="chart-desc">Full-price orders earn +29.5% margin (+$66.76/order); above 20% discount, margins flip negative from -10.1% down to -119.2%.</div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="Category Revenue vs. Net Margin" data-lb-sub="Technology ($836K, 17.4%) and Office Supplies ($719K, 17.0%) carry profits while Furniture ($742K) returns only 2.49%.">
+              <img src="./assets/category_sales_profit_margin.png" alt="Category Revenue vs. Net Margin" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Finding 02</div>
+              <div class="chart-title">Category Revenue vs. Net Margin</div>
+              <div class="chart-desc">Technology ($836K, 17.4%) and Office Supplies ($719K, 17.0%) carry profits while Furniture ($742K) returns only 2.49%.</div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="Customer Segment Revenue &amp; Profit Share" data-lb-sub="Consumers drive 50.6% of sales ($134K profit); Home Office delivers the strongest unit profit-to-spend efficiency.">
+              <img src="./assets/customer_segment_rfm.png" alt="Customer Segment Revenue &amp; Profit Share" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Finding 03</div>
+              <div class="chart-title">Customer Segment Revenue &amp; Profit Share</div>
+              <div class="chart-desc">Consumers drive 50.6% of sales ($134K profit); Home Office delivers the strongest unit profit-to-spend efficiency.</div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="4-Year Sales Seasonality (Q4 Holiday Surge)" data-lb-sub="November–December consistently drives nearly 35% of annual revenue — inventory should be staged by September.">
+              <img src="./assets/monthly_seasonality_trend.png" alt="4-Year Sales Seasonality (Q4 Holiday Surge)" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Finding 04</div>
+              <div class="chart-title">4-Year Sales Seasonality (Q4 Holiday Surge)</div>
+              <div class="chart-desc">November–December consistently drives nearly 35% of annual revenue — inventory should be staged by September.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Discount Sensitivity</div>
+          <h2 class="sec-title">Exact Realized Margin by Promotional Discount Tier</h2>
+        </div>
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="cs-table">
+              <thead><tr><th>Discount Tier</th><th>Transactions</th><th>Total Sales</th><th>Total Profit</th><th>Margin %</th></tr></thead>
+              <tbody>
+            <tr><td><strong>0% (Full Price)</strong></td><td>4,798</td><td>$1,085,424.32</td><td>$320,317.08</td><td><strong>+29.51%</strong></td></tr>
+            <tr><td><strong>1% – 10%</strong></td><td>134</td><td>$71,114.73</td><td>$11,811.52</td><td><strong>+16.61%</strong></td></tr>
+            <tr><td><strong>11% – 20%</strong></td><td>3,657</td><td>$778,565.48</td><td>$90,131.25</td><td><strong>+11.58%</strong></td></tr>
+            <tr><td><strong>21% – 30%</strong></td><td>363</td><td>$131,348.87</td><td>-$13,205.86</td><td><strong>-10.05%</strong></td></tr>
+            <tr><td><strong>31% – 50%</strong></td><td>417</td><td>$138,409.84</td><td>-$34,321.40</td><td><strong>-24.80%</strong></td></tr>
+            <tr><td><strong>Over 50% Clearance</strong></td><td>625</td><td>$92,337.62</td><td>-$110,035.57</td><td><strong>-119.20%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Implementation Highlight</div>
+          <h2 class="sec-title">Core Logic Snippet</h2>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <div class="code-meta">
+              <span class="code-lang">SQL · PostgreSQL</span>
+              <span>supermart_retail_analytics.sql — Discount Sensitivity &amp; Margin Cliff</span>
+            </div>
+            <button class="copy-btn" type="button"><i class="fa-regular fa-copy"></i> Copy</button>
+          </div>
+          <pre><code>SELECT
+    CASE
+        WHEN discount = 0.00 THEN &#x27;0% (Full Price)&#x27;
+        WHEN discount BETWEEN 0.01 AND 0.10 THEN &#x27;1% - 10% Discount&#x27;
+        WHEN discount BETWEEN 0.11 AND 0.20 THEN &#x27;11% - 20% Discount&#x27;
+        WHEN discount BETWEEN 0.21 AND 0.30 THEN &#x27;21% - 30% Discount&#x27;
+        WHEN discount BETWEEN 0.31 AND 0.50 THEN &#x27;31% - 50% Heavy Promo&#x27;
+        ELSE &#x27;Over 50% Clearance&#x27;
+    END AS discount_tier,
+    COUNT(order_line) AS transaction_count,
+    ROUND(SUM(sales), 2) AS total_sales,
+    ROUND(SUM(profit), 2) AS total_profit,
+    ROUND(AVG(profit), 2) AS avg_profit_per_order,
+    ROUND((SUM(profit) / NULLIF(SUM(sales), 0)) * 100, 2) AS realized_margin_pct
+FROM fact_sales
+GROUP BY 1
+ORDER BY MIN(discount);</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:12px;">
+          <div class="sec-kicker">Stack &amp; Resources</div>
+          <h2 class="sec-title">Project Files &amp; Tooling</h2>
+        </div>
+        <div class="chips-row" style="margin-bottom:10px;">
+          <a class="pill-tag" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/SQL-Projects/Supermart-Commercial-Retail-Analytics/supermart_retail_analytics.sql" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i> supermart_retail_analytics.sql</a>
+          <a class="pill-tag" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/SQL-Projects/Supermart-Commercial-Retail-Analytics/README.md" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> README.md</a>
+        </div>
+        <div class="chips-row">
+          <span class="pill-tag">PostgreSQL</span>
+          <span class="pill-tag">Star Schema</span>
+          <span class="pill-tag">NTILE &amp; DENSE_RANK</span>
+          <span class="pill-tag">CTEs</span>
+          <span class="pill-tag">P&amp;L Margin Analysis</span>
+          <span class="pill-tag">B-Tree Indexing</span>
+        </div>
+        
+
+        <nav class="pager" aria-label="Project navigation">
+          <a class="pager-link" href="../../SQL-Projects/Salesforce-Pipeline-Health-Scoring/">
+            <span class="pager-dir"><i class="fa-solid fa-arrow-left"></i> Previous Project</span>
+            <span class="pager-name">Salesforce CRM Pipeline Scoring (SQL)</span>
+          </a>
+          <a class="pager-link next" href="../../Python-Projects/E-Commerce%20Sales%20Data%20Analytics/">
+            <span class="pager-dir">Next Project <i class="fa-solid fa-arrow-right"></i></span>
+            <span class="pager-name">E-Commerce Market Basket</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div><strong>Sachin</strong> · Commercial Analytics &amp; Business Intelligence Portfolio</div>
+      <div class="foot-links">
+        <a href="../../index.html"><i class="fa-solid fa-house"></i> Portfolio Home</a>
+        <a href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/SQL-Projects/Supermart-Commercial-Retail-Analytics" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub Folder</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Chart preview">
+    <div class="lb-dialog">
+      <div class="lb-top">
+        <div>
+          <div class="lb-title" id="lbTitle">Chart Preview</div>
+          <div class="lb-sub" id="lbSub"></div>
+        </div>
+        <div class="lb-controls">
+          <button class="lb-btn" id="lbPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="lb-btn" id="lbNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+          <button class="lb-btn" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/case-study.js"></script>
+</body>
+</html>

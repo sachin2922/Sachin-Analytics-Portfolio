@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Analytics Dashboard — Sachin Analytics Portfolio</title>
+  <meta name="description" content="Unifies seven operational Salesforce CRM reports, a live in-browser OLS Correlation &amp; Regression Lab, and a 21-formula metric dictionary with cascading SVP → Region → Team slicers and working CSV exports." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/case-study.css" />
+</head>
+<body data-accent="teal">
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a class="back-link" href="../index.html"><i class="fa-solid fa-arrow-left"></i> Portfolio</a>
+        <div class="crumb">Case Study / <strong>Sales Analytics</strong></div>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle light / dark theme" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/Sales-Analytics-Projects" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github"></i> View Code
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <div class="cs-kicker">Live Interactive Dashboard · Salesforce CRM</div>
+        <h1 class="cs-title">Sales Analytics Dashboard — 10-Tab CRM Command Suite</h1>
+        <p class="cs-lead">Unifies seven operational Salesforce CRM reports, a live in-browser OLS Correlation &amp; Regression Lab, and a 21-formula metric dictionary with cascading SVP → Region → Team slicers and working CSV exports.</p>
+        <div class="cs-actions">
+          <a class="btn btn-primary" href="./Sales_Analytics_Dashboard.html"><i class="fa-solid fa-rocket"></i> Launch Live Dashboard</a>
+          <a class="btn btn-secondary" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/Sales-Analytics-Projects" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Explore Folder on GitHub</a>
+        </div>
+        <div class="kpi-strip">
+        <div class="kpi-tile">
+          <div class="kpi-val">10</div>
+          <div class="kpi-lbl">Interactive Tabs</div>
+          <div class="kpi-sub">7 CRM reports + OLS + Glossary</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">$38.6M</div>
+          <div class="kpi-lbl">FY2026 Open Pipeline</div>
+          <div class="kpi-sub">642 open deals · 12 AEs</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">3.2×</div>
+          <div class="kpi-lbl">Quota Coverage</div>
+          <div class="kpi-sub">Exact pipe ÷ quota ratio</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">21</div>
+          <div class="kpi-lbl">Formula Definitions</div>
+          <div class="kpi-sub">Threshold matrix &amp; SF lineage</div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" style="padding-top:10px;">
+      <div class="container">
+        <div class="trio-grid">
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon amber"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <h3 class="ic-title">Business Problem</h3>
+          </div>
+          <ul class="clean-list">
+            <li>Missing mandatory fields across Opportunity, Account, and PSD degrade forecast integrity.</li><li>Researched deals sit idle ≥14 days without AE follow-up, wasting pre-sales capacity.</li><li>High-score deals (≥75) still close Lost or Unqualified without win-back tracking.</li><li>Leadership lacks one view tying ICP tier, SVP rollups, product whitespace, and ticket runway.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon indigo"><i class="fa-solid fa-compass-drafting"></i></span>
+            <h3 class="ic-title">Analytical Approach</h3>
+          </div>
+          <ul class="clean-list">
+            <li>Golden Zone quadrant rule: acct_score ≥75 AND opp_score ≥75 AND idle_days ≥14.</li><li>Ticket Runway formula: (Open Tickets ÷ (Rep/Wk × Active Reps)) × 5 (5–12d healthy).</li><li>Live client-side OLS regression with 95% CI band, r, R², t, p, RSE, and residuals.</li><li>Cascading SVP → Region → Team + ICP Tier + Close Quarter slicers with deterministic RNG.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon emerald"><i class="fa-solid fa-arrow-trend-up"></i></span>
+            <h3 class="ic-title">Outcome &amp; Capabilities</h3>
+          </div>
+          <ul class="clean-list">
+            <li>Single command center eliminating blind spots across all 7 operational CRM reports.</li><li>Instant client-side CSV exports for Hygiene, Unpicked Rescue, and Win-Back queues.</li><li>Dynamic Pareto loss diagnostics across all 5 funnel stages including Discovery.</li><li>Aligned directly with the 1.6M+ row PostgreSQL Salesforce CRM schema.</li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Architecture</div>
+          <h2 class="sec-title">10-Tab Architecture</h2>
+          <p class="sec-desc">Every module updates dynamically from the topbar slicers with zero build dependencies.</p>
+        </div>
+        <div class="module-list">
+        <div class="mod-tile">
+          <div class="mod-idx">Tab 01</div>
+          <div class="mod-name">Executive Summary</div>
+          <div class="mod-desc">6 KPI sparkline cards, monotonic revenue leakage funnel, and balanced 3×3 module launcher.</div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-idx">Tab 02</div>
+          <div class="mod-name">CRM Data Hygiene</div>
+          <div class="mod-desc">Missing-field heatmap across Opportunity, Account &amp; PSD, object pills, and CSV queue.</div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-idx">Tab 03</div>
+          <div class="mod-name">Unpicked Researched Opps</div>
+          <div class="mod-desc">Account × Opp Score bubble quadrant (Golden Zone), aging buckets, and rescue list.</div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-idx">Tab 04</div>
+          <div class="mod-name">High-Score Lost &amp; Unqual.</div>
+          <div class="mod-desc">Weighted Pareto root-cause staircase, 5-stage exit mix, and win-back eligibility.</div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-idx">Tab 05</div>
+          <div class="mod-name">FY2026 ICP &amp; Stage</div>
+          <div class="mod-desc">Tier 1–4 open pipeline across funnel stages, quarters, and past-due close dates.</div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-idx">Tab 06</div>
+          <div class="mod-name">Rep &amp; SVP Tracker</div>
+          <div class="mod-desc">Cascading hierarchy tracker with rep stage mix, SVP coverage bars, and scorecard.</div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-idx">Tab 07</div>
+          <div class="mod-name">Product × Sub-Region</div>
+          <div class="mod-desc">B2B SaaS usage trends, adoption heatmap, and $11.8M cross-sell whitespace plays.</div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-idx">Tab 08</div>
+          <div class="mod-name">Ticket Coverage &amp; Runway</div>
+          <div class="mod-desc">Regional open backlog vs. tickets/rep/week, aging bands, and runway status gauges.</div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-idx">Tab 09</div>
+          <div class="mod-name">Correlation &amp; Regression</div>
+          <div class="mod-desc">Live OLS scatter + 95% CI, 6×6 Pearson r matrix, dynamic driver ranking &amp; residuals.</div>
+        </div>
+        <div class="mod-tile">
+          <div class="mod-idx">Tab 10</div>
+          <div class="mod-name">Glossary &amp; Lineage</div>
+          <div class="mod-desc">Searchable 21-card formula dictionary, governance thresholds &amp; 6 SF objects.</div>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Data Lineage</div>
+          <h2 class="sec-title">Aligned Salesforce CRM Objects (1.6M+ Records)</h2>
+        </div>
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="cs-table">
+              <thead><tr><th>Salesforce Object</th><th>Rows</th><th>Reports Powered</th></tr></thead>
+              <tbody>
+            <tr><td><code>sf_presales_data</code></td><td><strong>180,000</strong></td><td>CRM Hygiene, Unpicked Opps, Ticket Runway Days</td></tr>
+            <tr><td><code>sf_account</code></td><td><strong>156,034</strong></td><td>Hygiene, ICP Tiers, Account Score, Product Footprint</td></tr>
+            <tr><td><code>sf_opportunity</code></td><td><strong>345,005</strong></td><td>FY2026 Tracker, Lost / Unqualified, OLS Regression</td></tr>
+            <tr><td><code>sf_user</code></td><td><strong>3,782</strong></td><td>AE → Sales Manager → Regional VP → SVP Hierarchy</td></tr>
+            <tr><td><code>sf_opportunity_field_history</code></td><td><strong>608,997</strong></td><td>Idle Days, Stage Dwell Time, Slipped Close Dates</td></tr>
+            <tr><td><code>sf_contact</code></td><td><strong>312,450</strong></td><td>Contact Role Hygiene & Buying Committee Mapping</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:12px;">
+          <div class="sec-kicker">Stack &amp; Resources</div>
+          <h2 class="sec-title">Project Files &amp; Tooling</h2>
+        </div>
+        <div class="chips-row" style="margin-bottom:10px;">
+          <a class="pill-tag" href="./Sales_Analytics_Dashboard.html"><i class="fa-solid fa-globe"></i> Sales_Analytics_Dashboard.html</a>
+          <a class="pill-tag" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/Sales-Analytics-Projects/README.md" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> README.md</a>
+          <a class="pill-tag" href="../SQL-Projects/Salesforce-Pipeline-Health-Scoring/"><i class="fa-solid fa-database"></i> PostgreSQL CRM Schema →</a>
+        </div>
+        <div class="chips-row">
+          <span class="pill-tag">Salesforce CRM</span>
+          <span class="pill-tag">HTML / CSS / JS</span>
+          <span class="pill-tag">Chart.js 4.4.4</span>
+          <span class="pill-tag">OLS Regression</span>
+          <span class="pill-tag">Pearson r</span>
+          <span class="pill-tag">CSV Export</span>
+        </div>
+        
+
+        <nav class="pager" aria-label="Project navigation">
+          <a class="pager-link" href="../Python-Projects/IPL%20Data%20Analytics/">
+            <span class="pager-dir"><i class="fa-solid fa-arrow-left"></i> Previous Project</span>
+            <span class="pager-name">IPL Finisher &amp; Match Telemetry</span>
+          </a>
+          <a class="pager-link next" href="../RevOps-Projects/">
+            <span class="pager-dir">Next Project <i class="fa-solid fa-arrow-right"></i></span>
+            <span class="pager-name">RevOps Pipeline Health</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div><strong>Sachin</strong> · Commercial Analytics &amp; Business Intelligence Portfolio</div>
+      <div class="foot-links">
+        <a href="../index.html"><i class="fa-solid fa-house"></i> Portfolio Home</a>
+        <a href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/Sales-Analytics-Projects" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub Folder</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Chart preview">
+    <div class="lb-dialog">
+      <div class="lb-top">
+        <div>
+          <div class="lb-title" id="lbTitle">Chart Preview</div>
+          <div class="lb-sub" id="lbSub"></div>
+        </div>
+        <div class="lb-controls">
+          <button class="lb-btn" id="lbPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="lb-btn" id="lbNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+          <button class="lb-btn" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/case-study.js"></script>
+</body>
+</html>

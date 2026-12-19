@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zomato Geospatial Intelligence — Sachin Analytics Portfolio</title>
+  <meta name="description" content="Evaluated 50,000+ Bangalore restaurant listings from SQLite to quantify online delivery ROI, map hyper-saturated dining corridors, and mine highest-craving dishes from diner reviews." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../../assets/case-study.css" />
+</head>
+<body data-accent="indigo">
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a class="back-link" href="../../index.html"><i class="fa-solid fa-arrow-left"></i> Portfolio</a>
+        <div class="crumb">Case Study / <strong>Python · Zomato Geo</strong></div>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle light / dark theme" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/Python-Projects/Zomato%20Geospatial%20Data%20Analytics" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github"></i> View Code
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <div class="cs-kicker">Python Analytics Suite · 50K+ Restaurant Venues</div>
+        <h1 class="cs-title">Zomato Market Intelligence &amp; Geospatial Analytics</h1>
+        <p class="cs-lead">Evaluated 50,000+ Bangalore restaurant listings from SQLite to quantify online delivery ROI, map hyper-saturated dining corridors, and mine highest-craving dishes from diner reviews.</p>
+        <div class="cs-actions">
+          <a class="btn btn-primary" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/Python-Projects/Zomato%20Geospatial%20Data%20Analytics/Zomato_Analysis.ipynb" target="_blank" rel="noopener"><i class="fa-solid fa-book-open"></i> Open Jupyter Notebook</a>
+          <a class="btn btn-secondary" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/Python-Projects/Zomato%20Geospatial%20Data%20Analytics" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Explore Folder on GitHub</a>
+        </div>
+        <div class="kpi-strip">
+        <div class="kpi-tile">
+          <div class="kpi-val">50K+</div>
+          <div class="kpi-lbl">Restaurants Analyzed</div>
+          <div class="kpi-sub">90+ Bangalore urban localities</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">+0.24 ★</div>
+          <div class="kpi-lbl">Delivery Rating Lift</div>
+          <div class="kpi-sub">3.72 ★ delivery vs 3.48 ★ dine-in</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">4,200+</div>
+          <div class="kpi-lbl">Top Zone Density</div>
+          <div class="kpi-sub">BTM Layout saturation peak</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-val">-30%</div>
+          <div class="kpi-lbl">Menu Waste Opportunity</div>
+          <div class="kpi-sub">Focus on top 5 mined crave items</div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" style="padding-top:10px;">
+      <div class="container">
+        <div class="trio-grid">
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon amber"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <h3 class="ic-title">Business Problem</h3>
+          </div>
+          <ul class="clean-list">
+            <li>60% of new restaurants fail in year one from weak site and menu decisions.</li><li>Operators debate whether online delivery boosts satisfaction or harms food quality.</li><li>Without review mining, menus bloat to 100+ items instead of hero anchor dishes.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon indigo"><i class="fa-solid fa-compass-drafting"></i></span>
+            <h3 class="ic-title">Approach &amp; Methods</h3>
+          </div>
+          <ul class="clean-list">
+            <li>Extracts 50K+ rows via sqlite3, parses &#x27;4.1/5&#x27; strings and cleans currency formats.</li><li>Distribution boxplots &amp; KDE contrast delivery-enabled vs. dine-in-only ratings.</li><li>Urban hotspot frequency mapping + NLP n-gram extraction of praised menu items.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-head">
+            <span class="ic-icon emerald"><i class="fa-solid fa-arrow-trend-up"></i></span>
+            <h3 class="ic-title">Strategic Takeaways</h3>
+          </div>
+          <ul class="clean-list">
+            <li>Delivery partners earn +0.24 higher ratings with far fewer sub-3.0 ★ outliers.</li><li>Avoid generic launches in hyper-saturated BTM (4,200+); target Whitefield / Bellandur.</li><li>Featuring Biryani, Waffles, Pizza, Burgers &amp; Pasta boosts menu conversion &amp; cuts waste.</li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Visual Telemetry</div>
+          <h2 class="sec-title">Charts &amp; Analytical Findings</h2>
+          <p class="sec-desc">Click any chart to open the full-resolution lightbox viewer (← / → arrows or Esc).</p>
+        </div>
+
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="Online Ordering ROI — Higher Ratings (3.72 vs 3.48 ★)" data-lb-sub="Restaurants offering delivery maintain noticeably stronger average ratings and fewer low-rating tails than dine-in-only peers.">
+              <img src="./assets/online_order_vs_rating.png" alt="Online Ordering ROI — Higher Ratings (3.72 vs 3.48 ★)" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Finding 01</div>
+              <div class="chart-title">Online Ordering ROI — Higher Ratings (3.72 vs 3.48 ★)</div>
+              <div class="chart-desc">Restaurants offering delivery maintain noticeably stronger average ratings and fewer low-rating tails than dine-in-only peers.</div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="Bangalore Saturation Hotspots" data-lb-sub="BTM Layout (4,200+), Koramangala 5th Block (2,800+), and HSR Layout (2,400+) dominate venue competition density.">
+              <img src="./assets/restaurant_density_clusters.png" alt="Bangalore Saturation Hotspots" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Finding 02</div>
+              <div class="chart-title">Bangalore Saturation Hotspots</div>
+              <div class="chart-desc">BTM Layout (4,200+), Koramangala 5th Block (2,800+), and HSR Layout (2,400+) dominate venue competition density.</div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="Core Culinary Share" data-lb-sub="North Indian (18,000+) and Chinese (13,000+) lead supply — specialty regional niches command higher average check sizes.">
+              <img src="./assets/top_cuisines_distribution.png" alt="Core Culinary Share" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Finding 03</div>
+              <div class="chart-title">Core Culinary Share</div>
+              <div class="chart-desc">North Indian (18,000+) and Chinese (13,000+) lead supply — specialty regional niches command higher average check sizes.</div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-frame" data-lb="1" data-lb-title="NLP Review-Mined Anchor Dishes" data-lb-sub="Biryani, Waffles, Pizza, Burgers, and Pasta generate the highest spontaneous positive review mentions.">
+              <img src="./assets/popular_dish_ngrams.png" alt="NLP Review-Mined Anchor Dishes" loading="lazy" />
+              <span class="zoom-hint"><i class="fa-solid fa-expand"></i> Zoom</span>
+            </div>
+            <div class="chart-caption">
+              <div class="chart-num">Finding 04</div>
+              <div class="chart-title">NLP Review-Mined Anchor Dishes</div>
+              <div class="chart-desc">Biryani, Waffles, Pizza, Burgers, and Pasta generate the highest spontaneous positive review mentions.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Implementation Highlight</div>
+          <h2 class="sec-title">Core Logic Snippet</h2>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <div class="code-meta">
+              <span class="code-lang">Python · SQLite3 &amp; Pandas</span>
+              <span>zomato_geospatial_analytics.py — SQLite Extraction &amp; Rating Hygiene</span>
+            </div>
+            <button class="copy-btn" type="button"><i class="fa-regular fa-copy"></i> Copy</button>
+          </div>
+          <pre><code>def load_and_clean_zomato_data(sqlite_path: str) -&gt; pd.DataFrame:
+    con = sqlite3.connect(sqlite_path)
+    df = pd.read_sql_query(
+        &quot;SELECT name, online_order, book_table, rate, votes, location, rest_type, &quot;
+        &quot;dish_liked, cuisines, [approx_cost(for two people)] as approx_cost FROM Users&quot;,
+        con
+    )
+    con.close()
+    df[&quot;rate&quot;] = df[&quot;rate&quot;].replace([&quot;NEW&quot;, &quot;-&quot;], np.nan)
+    df = df.dropna(subset=[&quot;rate&quot;]).copy()
+    df[&quot;rating&quot;] = df[&quot;rate&quot;].apply(lambda v: float(v.split(&quot;/&quot;)[0].strip()) if isinstance(v, str) and &quot;/&quot; in v else np.nan)
+    df[&quot;approx_cost&quot;] = pd.to_numeric(df[&quot;approx_cost&quot;].astype(str).str.replace(&quot;,&quot;, &quot;&quot;).str.strip(), errors=&quot;coerce&quot;)
+    return df.dropna(subset=[&quot;rating&quot;])</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:12px;">
+          <div class="sec-kicker">Stack &amp; Resources</div>
+          <h2 class="sec-title">Project Files &amp; Tooling</h2>
+        </div>
+        <div class="chips-row" style="margin-bottom:10px;">
+          <a class="pill-tag" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/Python-Projects/Zomato%20Geospatial%20Data%20Analytics/Zomato_Analysis.ipynb" target="_blank" rel="noopener"><i class="fa-solid fa-book-open"></i> Zomato_Analysis.ipynb</a>
+          <a class="pill-tag" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/Python-Projects/Zomato%20Geospatial%20Data%20Analytics/zomato_geospatial_analytics.py" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i> zomato_geospatial_analytics.py</a>
+          <a class="pill-tag" href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/blob/main/Python-Projects/Zomato%20Geospatial%20Data%20Analytics/README.md" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> README.md</a>
+        </div>
+        <div class="chips-row">
+          <span class="pill-tag">Python 3.10+</span>
+          <span class="pill-tag">SQLite3</span>
+          <span class="pill-tag">Pandas &amp; NumPy</span>
+          <span class="pill-tag">TextBlob NLP</span>
+          <span class="pill-tag">Regex</span>
+          <span class="pill-tag">Seaborn</span>
+        </div>
+        <div class="note-banner"><i class="fa-solid fa-circle-info"></i><div>Raw SQLite dump (zomato_rawdata.sqlite, 575 MB) is excluded via .gitignore to keep the repository fast and lightweight; full reproducible code and rendered charts are preserved.</div></div>
+
+        <nav class="pager" aria-label="Project navigation">
+          <a class="pager-link" href="../../Python-Projects/E-Commerce%20Sales%20Data%20Analytics/">
+            <span class="pager-dir"><i class="fa-solid fa-arrow-left"></i> Previous Project</span>
+            <span class="pager-name">E-Commerce Market Basket</span>
+          </a>
+          <a class="pager-link next" href="../../Python-Projects/S%26P%20Global%20Time%20Series%20Stock%20Market%20Data%20Analytics/">
+            <span class="pager-dir">Next Project <i class="fa-solid fa-arrow-right"></i></span>
+            <span class="pager-name">S&amp;P 500 Time-Series Risk Engine</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div><strong>Sachin</strong> · Commercial Analytics &amp; Business Intelligence Portfolio</div>
+      <div class="foot-links">
+        <a href="../../index.html"><i class="fa-solid fa-house"></i> Portfolio Home</a>
+        <a href="https://github.com/sachin2922/Sachin-Analytics-Portfolio/tree/main/Python-Projects/Zomato%20Geospatial%20Data%20Analytics" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub Folder</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Chart preview">
+    <div class="lb-dialog">
+      <div class="lb-top">
+        <div>
+          <div class="lb-title" id="lbTitle">Chart Preview</div>
+          <div class="lb-sub" id="lbSub"></div>
+        </div>
+        <div class="lb-controls">
+          <button class="lb-btn" id="lbPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="lb-btn" id="lbNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+          <button class="lb-btn" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/case-study.js"></script>
+</body>
+</html>
